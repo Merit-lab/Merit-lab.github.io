@@ -164,6 +164,13 @@ footer {
     padding: 0 10px 0 0;
   }
 }
+/* 좁은 데스크톱: 메뉴가 한 줄에 들어가도록 간격 축소 (오른쪽은 드롭다운 화살표 자리) */
+@media (min-width: 992px) and (max-width: 1300px) {
+  header nav > ul > li > a {
+    padding: 0 16px 0 10px;
+    white-space: nowrap;
+  }
+}
 /* 반응형 */
 @media (max-width: 991px) {
   header {

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Photos | MERIT Lab</title>
+    <link rel="stylesheet" href="/static/css/reset.css" />
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <link rel="stylesheet" href="/static/css/header.css" />
+    <link rel="icon" href="/static/favicon/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+    <script src="//cdn.jsdelivr.net/npm/jquery.marquee@1.6.0/jquery.marquee.min.js" type="text/javascript"></script>
+  </head>
+  <body>
+    <header></header>
+
+    <section id="depth_photo">
+      <div class="photo_detail_wrap">
+        <div class="title">
+            <p>2026 전남대학교 IDEC 스마트 전자회로설계 챌린지 은상 🥈</p>
+            <span>November, 20</span>
+        </div>
+
+        <div class="content">
+          <p><b style="font-weight:700;">11월 20일 전남대학교 IDEC(반도체설계교육센터)에서 주관한 2026 스마트전자회로설계 챌린지에서 저희 MERIT Lab 연구생들이 은상을 수상했습니다! 🎉</b></p>
+          <p><b style="font-weight:700;">팀명은 나EIS 이며, 원우성, 양준모, 정하윤 연구생이 참여하였습니다. 26개 본선 진출 팀에 선정되었고, 전남대학교에서 열린 본선에서 은상을 수상했습니다. (지도교수: 권순재)</b></p>
+          <div class="two-img">
+              <div>
+                <img src="/static/img/photos/2026/JNU_IDEC/photos_2026_JNU_IDEC0.jpg">
+                <span class="explanation">은상 시상</span>
+              </div>
+              <div>
+                <img src="/static/img/photos/2026/JNU_IDEC/photos_2026_JNU_IDEC1.jpg" style="object-fit: contain;">
+                <span class="explanation">포스터 및 시연 부스</span>
+              </div>
+          </div>
+            <p><b style="font-weight:700;">나EIS 팀은 가스 선택성 향상을 위한 FPGA 기반 Electrical Impedance Spectroscopy (EIS) 측정 플랫폼의 회로 설계 방법을 제시했습니다.</b></p>
+            <p><b style="font-weight:700;">고가의 상용 임피던스 분석기를 FPGA 기반의 소형 플랫폼으로 구현하여, 200 kS/s의 낮은 샘플링 속도로도 MHz 대역의 임피던스를 측정할 수 있도록 하였습니다. 이를 PCB 형태로 제작하고, 가스 센서의 감응 임피던스 모델을 등가회로로 모사한 시료로 검증하는 과정에서 회로설계 능력을 한층 더 발전시킬 수 있었습니다.</b></p>
+            <p><b style="font-weight:700;">수상을 축하합니다! 🥈</b></p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="f_wrapper">
+        <div class="f_info">
+          <p>MERIT Lab</p>
+          <p>Contact : Prof. Soon-jae Kweon (sj.kweon@catholic.ac.kr)</p>
+          <p>43 Jibong-ro, Wonmi-gu, Bucheon-si, Gyeonggi-do</p>
+        </div>
+        <div class="copyright">
+          <span>© MicroElectronics based on Remarkable Integrated circuits Technology. ALL RIGHTS RESERVED.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      $(document).ready(function () {
+        // 헤더 로드
+        $("header").load("header.html");
+
+        $(".menu-toggle").click(function () {
+          $("nav").toggleClass("active");
+        });
+
+        $("ul li").click(function () {
+          $(this).siblings().removeClass("active");
+          $(this).toggleClass("active");
+        });
+      });
+    </script>
+  </body>
+</html>

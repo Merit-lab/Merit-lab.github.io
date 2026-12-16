@@ -713,6 +713,8 @@ section {
   font-size: 13px;
   color: #8E8E8E;
   width: 73px;
+  flex-shrink: 0;
+  white-space: nowrap;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1158,12 +1160,169 @@ section {
   }
 }
 
+/* chip gallery */
+
+#chip_gallery {
+  max-width: 1000px;
+  width: 100%;
+  padding: 80px 0;
+}
+
+/* 목록: 작은 칩 사진 + 캡션, 클릭하면 상세 페이지 */
+#chip_gallery .chip_grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 50px 40px;
+  margin-top: 60px;
+}
+
+#chip_gallery .chip_item {
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+#chip_gallery .chip_item .chip_thumb {
+  width: 100%;
+  height: 170px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+#chip_gallery .chip_item .chip_thumb img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.2s;
+}
+
+#chip_gallery .chip_item:hover .chip_thumb img {
+  transform: scale(1.04);
+}
+
+#chip_gallery .chip_item .chip_name {
+  margin-top: 14px;
+  color: var(--main-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+#chip_gallery .chip_item:hover .chip_name {
+  color: var(--main-color);
+}
+
+#chip_gallery .chip_item .chip_info {
+  margin-top: 4px;
+  color: #8E8E8E;
+  font-size: 14px;
+}
+
+/* 상세 페이지 */
+#chip_gallery .chip_card {
+  margin-top: 60px;
+}
+
+#chip_gallery .chip_back {
+  display: inline-block;
+  margin-top: 50px;
+  color: #8E8E8E;
+  font-size: 15px;
+}
+
+#chip_gallery .chip_back:hover {
+  color: var(--main-color);
+}
+
+#chip_gallery .chip_card .chip_head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #E5E5E5;
+}
+
+#chip_gallery .chip_card .chip_no {
+  color: var(--main-color);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+#chip_gallery .chip_card .chip_head h3 {
+  color: var(--main-text);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+#chip_gallery .chip_card .chip_tapeout {
+  margin-left: auto;
+  padding: 6px 12px;
+  border: 1px solid #E5E5E5;
+  border-radius: 20px;
+  color: #8E8E8E;
+  font-size: 14px;
+}
+
+#chip_gallery .chip_card .chip_img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 600px;
+  margin: 24px auto 10px;
+}
+
+#chip_gallery .chip_card h4 {
+  margin: 20px 0 8px;
+  color: var(--main-text);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+#chip_gallery .chip_card p {
+  color: var(--main-text);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
 /* 반응형 */
 
 @media (max-width: 991px) {
-  
-  #member, #research, #publications, #depth_news, #contact{
+
+  #member, #research, #publications, #depth_news, #contact, #chip_gallery{
     padding: 40px 20px;
+  }
+  #chip_gallery .chip_grid{
+    gap: 40px 20px;
+    margin-top: 30px;
+  }
+  #chip_gallery .chip_item{
+    width: calc(50% - 10px);
+  }
+  #chip_gallery .chip_item .chip_thumb{
+    height: 120px;
+  }
+  #chip_gallery .chip_item .chip_name{
+    font-size: 14px;
+  }
+  #chip_gallery .chip_item .chip_info{
+    font-size: 12px;
+  }
+  #chip_gallery .chip_card{
+    margin-top: 30px;
+  }
+  #chip_gallery .chip_card .chip_no{
+    font-size: 22px;
+  }
+  #chip_gallery .chip_card .chip_head h3{
+    font-size: 18px;
+  }
+  #chip_gallery .chip_card p{
+    font-size: 14px;
   }
   #main_img{
     height: 230px;

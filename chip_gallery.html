@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chip Gallery | MERIT Lab</title>
+    <link rel="stylesheet" href="/static/css/reset.css" />
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <link rel="stylesheet" href="/static/css/header.css" />
+    <link rel="icon" href="/static/favicon/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
+      rel="stylesheet"
+      integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN"
+      crossorigin="anonymous"
+    />
+
+    <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <header></header>
+
+    <section id="chip_gallery">
+      <h2 class="sub_title">Chip Gallery</h2>
+      <div class="chip_grid">
+        <!-- 칩 하나 = a.chip_item 하나 (클릭 시 chip-detail_N.html 로 이동) -->
+        <a class="chip_item" href="./chip-detail_1.html">
+          <div class="chip_thumb">
+            <img src="/static/img/chip/chip_M18299.jpg" alt="#1 TSMC 180nm chip" />
+          </div>
+          <!-- 번호 + 공정 -->
+          <p class="chip_name">#1 TSMC 180nm</p>
+          <!-- 테이프아웃 -->
+          <p class="chip_info">Tape-out 2026.10</p>
+        </a>
+
+        <a class="chip_item" href="./chip-detail_2.html">
+          <div class="chip_thumb">
+            <img src="/static/img/chip/chip_M18293.png" alt="#2 Impedance Measurement IC" />
+          </div>
+          <p class="chip_name">#2 Impedance Measurement IC</p>
+          <p class="chip_info">Tape-out 2026.10.08</p>
+        </a>
+
+        <a class="chip_item" href="./chip-detail_3.html">
+          <div class="chip_thumb">
+            <img src="/static/img/chip/chip_CUK202511.jpg" alt="#3 chip" />
+          </div>
+          <p class="chip_name">#3 공정 작성 예정</p>
+          <p class="chip_info">Tape-out 작성 예정</p>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <div class="f_wrapper">
+        <div class="f_info">
+          <p>MERIT Lab</p>
+          <p>Contact : Prof. Soon-jae Kweon (sj.kweon@catholic.ac.kr)</p>
+          <p>43 Jibong-ro, Wonmi-gu, Bucheon-si, Gyeonggi-do</p>
+        </div>
+        <div class="copyright">
+          <span>© MicroElectronics based on Remarkable Integrated circuits Technology. ALL RIGHTS RESERVED.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      $(function () {
+        $("header").load("header.html");
+      });
+    </script>
+  </body>
+</html>

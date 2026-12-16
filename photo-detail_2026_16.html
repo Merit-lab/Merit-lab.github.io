@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Photos | MERIT Lab</title>
+    <link rel="stylesheet" href="/static/css/reset.css" />
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <link rel="stylesheet" href="/static/css/header.css" />
+    <link rel="icon" href="/static/favicon/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+    <script src="//cdn.jsdelivr.net/npm/jquery.marquee@1.6.0/jquery.marquee.min.js" type="text/javascript"></script>
+  </head>
+  <body>
+    <header></header>
+
+    <section id="depth_photo">
+      <div class="photo_detail_wrap">
+        <div class="title">
+            <p>2026 전공설계 프로젝트 경진대회 최우수상 🏆</p>
+            <span>November, 19</span>
+        </div>
+
+        <div class="content">
+          <div class="one-img">
+              <div>
+                <img src="/static/img/photos/2026/MajorDesign/photos_2026_MajorDesign_Top0.jpg">
+                <span class="explanation"></span>
+              </div>
+          </div>
+          <p><b style="font-weight:700;">11월 19일 김수환관 컨퍼런스홀에서 열린 2026 정보통신전자공학부 전공설계 프로젝트 경진대회에서 저희 MERIT Lab 연구생들이 최우수상을 수상했습니다! 🎉</b></p>
+          <p><b style="font-weight:700;">팀명은 미아금지구역 이며, 이준용, 임수지, 엄예빈 학생이 참여하였습니다.</b></p>
+          <!-- 작품명 추가 예정 -->
+          <div class="two-img">
+              <div>
+                <img src="/static/img/photos/2026/MajorDesign/photos_2026_MajorDesign_Top1.jpg" style="object-position: center 40%;">
+                <span class="explanation">미아금지구역 팀</span>
+              </div>
+              <div>
+                <img src="/static/img/photos/2026/MajorDesign/photos_2026_MajorDesign_Top2.jpg" style="object-position: center 70%;">
+                <span class="explanation">제작한 작품</span>
+              </div>
+          </div>
+            <p><b style="font-weight:700;">이번 대회는 한 학기 동안 준비한 작품을 선보이는 자리로, 관람객들이 작품을 직접 체험하고 질문하며 현장 투표에 참여했고, 이후 교수 평가를 거쳐 시상이 진행되었습니다.</b></p>
+            <p><b style="font-weight:700;">수상을 축하합니다! 🏆</b></p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="f_wrapper">
+        <div class="f_info">
+          <p>MERIT Lab</p>
+          <p>Contact : Prof. Soon-jae Kweon (sj.kweon@catholic.ac.kr)</p>
+          <p>43 Jibong-ro, Wonmi-gu, Bucheon-si, Gyeonggi-do</p>
+        </div>
+        <div class="copyright">
+          <span>© MicroElectronics based on Remarkable Integrated circuits Technology. ALL RIGHTS RESERVED.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      $(document).ready(function () {
+        // 헤더 로드
+        $("header").load("header.html");
+
+        $(".menu-toggle").click(function () {
+          $("nav").toggleClass("active");
+        });
+
+        $("ul li").click(function () {
+          $(this).siblings().removeClass("active");
+          $(this).toggleClass("active");
+        });
+      });
+    </script>
+  </body>
+</html>
