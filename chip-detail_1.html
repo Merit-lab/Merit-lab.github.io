@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="/static/css/reset.css" />
     <link rel="stylesheet" href="/static/css/style.css" />
     <link rel="stylesheet" href="/static/css/header.css" />
+    <!-- EN / 한국어 (sets <html lang> before the page paints) -->
+    <script src="/static/js/lang.js"></script>
     <link rel="icon" href="/static/favicon/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,7 +20,7 @@
     <header></header>
 
     <section id="chip_gallery">
-      <h2 class="sub_title">Chip Gallery</h2>
+      <h2 class="sub_title"><span data-lang="en">Chip Gallery</span><span data-lang="ko">칩 갤러리</span></h2>
       <article class="chip_card">
         <div class="chip_head">
           <span class="chip_no">#1</span>
@@ -29,15 +31,14 @@
         </div>
         <!-- 칩 사진 -->
         <img class="chip_img" src="/static/img/chip/chip_M18299.jpg" alt="A Reconfigurable ΔΣ Modulator IC micrograph" />
-        <h4>칩 개요</h4>
-        <p>
-          A reconfigurable continuous-time ΔΣ modulator that digitizes voltage, current, resistive, and capacitive sensor signals directly,
-          without a gain stage, for wearable biosignal readout.
-        </p>
-        <h4>제작 참여</h4>
-        <p>이석재*, 구지민(KAIST), 김이안, 김세준, 김진혁, 권순재</p>
+        <h4><span data-lang="en">Overview</span><span data-lang="ko">칩 개요</span></h4>
+        <p data-lang="en">A reconfigurable continuous-time ΔΣ modulator that digitizes voltage, current, resistive, and capacitive sensor signals directly, without a gain stage, for wearable biosignal readout.</p>
+        <p data-lang="ko">웨어러블 생체신호 측정을 위해 전압·전류·저항·정전용량 센서 신호를 별도의 증폭단 없이 직접 디지털로 변환하는, 재구성 가능한 연속시간 ΔΣ 변조기입니다.</p>
+        <h4><span data-lang="en">Contributors</span><span data-lang="ko">제작 참여</span></h4>
+        <p data-lang="en">Seokjae Lee*, Jimin Koo (KAIST), Yian Kim, Sejun Kim, Jinhyeok Kim, Soon-Jae Kweon</p>
+        <p data-lang="ko">이석재*, 구지민(KAIST), 김이안, 김세준, 김진혁, 권순재</p>
       </article>
-      <a class="chip_back" href="./chip_gallery.html">← Chip Gallery</a>
+      <a class="chip_back" href="./chip_gallery.html"><span data-lang="en">← Chip Gallery</span><span data-lang="ko">← 칩 갤러리</span></a>
     </section>
 
     <footer></footer>

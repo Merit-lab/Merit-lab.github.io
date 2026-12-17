@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="/static/css/reset.css" />
     <link rel="stylesheet" href="/static/css/style.css" />
     <link rel="stylesheet" href="/static/css/header.css" />
+    <!-- EN / 한국어 (sets <html lang> before the page paints) -->
+    <script src="/static/js/lang.js"></script>
     <link rel="icon" href="/static/favicon/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,7 +20,7 @@
     <header></header>
 
     <section id="chip_gallery">
-      <h2 class="sub_title">Chip Gallery</h2>
+      <h2 class="sub_title"><span data-lang="en">Chip Gallery</span><span data-lang="ko">칩 갤러리</span></h2>
       <div class="chip_grid">
         <!-- 칩 하나 = a.chip_item 하나 (클릭 시 chip-detail_N.html 로 이동) -->
         <a class="chip_item" href="./chip-detail_1.html">
@@ -43,8 +45,8 @@
           <div class="chip_thumb">
             <img src="/static/img/chip/chip_CUK202511.jpg" alt="#3 chip" />
           </div>
-          <p class="chip_name">#3 공정 작성 예정</p>
-          <p class="chip_info">Tape-out 작성 예정</p>
+          <p class="chip_name"><span data-lang="en">#3 Process TBD</span><span data-lang="ko">#3 공정 작성 예정</span></p>
+          <p class="chip_info"><span data-lang="en">Tape-out TBD</span><span data-lang="ko">Tape-out 작성 예정</span></p>
         </a>
       </div>
     </section>

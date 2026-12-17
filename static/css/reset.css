@@ -1,3 +1,6 @@
+/* @import must come before every other rule, or browsers ignore it */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css");
+
 html,
 body,
 div,
@@ -107,6 +110,23 @@ section {
 
 body {
     line-height: 1;
+    color: var(--main-text);
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+    /* keep the footer at the bottom of short pages */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+body > footer {
+    margin-top: auto;
+}
+
+/* EN / 한국어: show only the text written for the current <html lang> (set by lang.js) */
+html[lang="ko"] [data-lang="en"],
+html:not([lang="ko"]) [data-lang="ko"] {
+    display: none !important;
 }
 
 ol,
@@ -136,14 +156,28 @@ a{
     text-decoration: none;
 }
 
-@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css");
-
-*{
-    font-family: "Pretendard"
+/* The font is set on <html> and inherited by everything else. It must not be set with `*`:
+   the reset above gives p, div, span, a ... `font: inherit`, which outranks `*`, so they would
+   fall back to the browser's default font, and that default differs between EN and KR.
+   Form controls don't inherit fonts, so they are named too.
+   Fonts are named explicitly (no system-ui) so symbols look the same in EN and KR:
+   system-ui resolves to a different font per <html lang>. Emoji fonts come right after the
+   text fonts so every emoji is drawn in color, not as a black-and-white symbol. */
+html,
+button,
+input,
+select,
+textarea {
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Segoe UI Symbol", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
 }
 
 :root{
-    /* color */
-    --main-color :#F43F5E;
-    --main-text : #212121;
+    /* color: brand blue taken from the logo (#004AAD) and the hero image (#0062E4) */
+    --main-color : #0062E4;
+    --main-color-dark : #004AAD;
+    --main-color-soft : #EAF2FE;
+    --main-text : #1A1D21;
+    --sub-text : #5B6470;
+    --line : #E6E8EC;
+    --bg-soft : #F6F8FB;
 }

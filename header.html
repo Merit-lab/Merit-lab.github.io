@@ -2,58 +2,49 @@
 <nav>
   <ul>
     <li class="sub-menu">
-      <a href="#">Members</a>
+      <a href="#"><span data-lang="en">Members</span><span data-lang="ko">구성원</span></a>
       <ul>
-        <li><a href="./member.html">P.I.</a></li>
-        <li><a href="./member.html#tab2">Ph.D</a></li>
-        <li><a href="./member.html#tab3">M.S.</a></li>
-        <li><a href="./member.html#tab4">B.S.</a></li>
-        <li><a href="./member.html#tab5">Alumni</a></li>
+        <li><a href="./member.html"><span data-lang="en">P.I.</span><span data-lang="ko">지도교수</span></a></li>
+        <li><a href="./member.html#tab2"><span data-lang="en">Ph.D</span><span data-lang="ko">박사과정</span></a></li>
+        <li><a href="./member.html#tab3"><span data-lang="en">M.S.</span><span data-lang="ko">석사과정</span></a></li>
+        <li><a href="./member.html#tab4"><span data-lang="en">B.S.</span><span data-lang="ko">학부연구생</span></a></li>
+        <li><a href="./member.html#tab5"><span data-lang="en">Alumni</span><span data-lang="ko">졸업생</span></a></li>
+      </ul>
+    </li>
+
+    <li><a href="./research.html"><span data-lang="en">Research</span><span data-lang="ko">연구</span></a></li>
+
+    <li><a href="./chip_gallery.html"><span data-lang="en">Chip Gallery</span><span data-lang="ko">칩 갤러리</span></a></li>
+
+    <li class="sub-menu">
+      <a href="#"><span data-lang="en">Publications</span><span data-lang="ko">연구 실적</span></a>
+      <ul>
+        <li><a href="./publications1.html"><span data-lang="en">Peer-Reviewed Journals</span><span data-lang="ko">국제 학술지</span></a></li>
+        <li><a href="./publications2.html"><span data-lang="en">International Conferences</span><span data-lang="ko">국제 학술대회</span></a></li>
+        <li><a href="./publications3.html"><span data-lang="en">Patents</span><span data-lang="ko">특허</span></a></li>
+        <li><a href="./publications4.html"><span data-lang="en">Book and Book Chapters</span><span data-lang="ko">저서</span></a></li>
+        <li><a href="./publications5.html"><span data-lang="en">Domestic Achievements</span><span data-lang="ko">국내 실적</span></a></li>
+        <li><a href="./publications6.html"><span data-lang="en">Awards</span><span data-lang="ko">수상</span></a></li>
       </ul>
     </li>
 
     <li class="sub-menu">
-      <a href="#">Research</a>
+      <a href="#"><span data-lang="en">News</span><span data-lang="ko">소식</span></a>
       <ul>
-        <li><a href="./research_1.html">Biomedical IC and Systems</a></li>
-        <li><a href="./research_2.html">Impedance Measurement</a></li>
-        <li>
-          <a href="./research_3.html">Wireless Power Transfer System Design</a>
-        </li>
+        <li><a href="/news_current.html"><span data-lang="en">Current</span><span data-lang="ko">최근 소식</span></a></li>
+        <li><a href="./news_past1.html"><span data-lang="en">Past (2025-2021)</span><span data-lang="ko">지난 소식 (2025-2021)</span></a></li>
       </ul>
     </li>
 
-    <li><a href="./chip_gallery.html">Chip Gallery</a></li>
-
-    <li class="sub-menu">
-      <a href="#">Publications</a>
-      <ul>
-        <li>
-          <a href="./publications1.html"
-            >Peer-Reviewed Journals</a
-          >
-        </li>
-        <li><a href="./publications2.html">International Conferences</a></li>
-        <li><a href="./publications3.html">Patents</a></li>
-        <li><a href="./publications4.html">Book and Book Chapters</a></li>
-        <li><a href="./publications5.html">Domestic Achievements</a></li>
-        <li><a href="./publications6.html">Awards</a></li>
-      </ul>
-    </li>
-
-    <li class="sub-menu">
-      <a href="#">News</a>
-      <ul>
-        <li><a href="/news_current.html">Current</a></li>
-        <li><a href="./news_past1.html">Past (2025-2021)</a></li>
-      </ul>
-    </li>
-
-    <li><a href="./photo.html">Photos</a></li>
-    <li><a href="./collaborators.html">Collaborators</a></li>
-    <li><a href="./contact.html">Contact</a></li>
+    <li><a href="./photo.html"><span data-lang="en">Photos</span><span data-lang="ko">사진</span></a></li>
+    <li><a href="./collaborators.html"><span data-lang="en">Collaborators</span><span data-lang="ko">협력 기관</span></a></li>
+    <li><a href="./contact.html"><span data-lang="en">Contact</span><span data-lang="ko">연락처</span></a></li>
   </ul>
 </nav>
+<div class="lang_switch" role="group" aria-label="Language">
+  <button type="button" data-set-lang="en">EN</button>
+  <button type="button" data-set-lang="ko">KR</button>
+</div>
 <div class="menu-toggle">
   <i class="fa fa-bars" aria-hidden="true"></i>
 </div>
@@ -67,6 +58,18 @@
     $("ul li").click(function () {
       $(this).siblings().removeClass("active");
       $(this).toggleClass("active");
+    });
+
+    // mark the menu item of the page being viewed (detail pages count as their list page)
+    var page = location.pathname.split("/").pop() || "index.html";
+    if (page.indexOf("photo-detail") === 0) page = "photo.html";
+    if (page.indexOf("chip-detail") === 0) page = "chip_gallery.html";
+    if (page.indexOf("research_") === 0) page = "research.html";
+    $("nav a").each(function () {
+      var parts = ($(this).attr("href") || "").split("/").pop().split("#");
+      if (parts[0] !== page) return;
+      $(this).parents("nav > ul > li").addClass("current");
+      if ((parts[1] ? "#" + parts[1] : "") === location.hash) $(this).addClass("current");
     });
   });
 </script>

@@ -29,123 +29,235 @@ section {
   object-fit: cover;
 }
 
-#about {
+/* ---------- home ---------- */
+
+.home_section {
   max-width: 1000px;
   width: 100%;
-  padding: 80px 0;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 30px;
+  margin: 0 auto;
+  padding: 96px 0;
 }
 
-.main_label p {
-  font-size: 22px;
-  color: #000;
-  width: 133px;
-  padding-bottom: 3px;
-  border-bottom: 1px solid #ddd;
+.section_head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 36px;
 }
 
-#about .main_title h3 {
-  font-family: "Playfair", serif;
-  color: #000;
+.section_head .eyebrow {
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--main-color);
+}
+
+.section_head .section_title {
+  font-size: 34px;
   font-weight: 800;
-  font-size: 70px;
+  letter-spacing: -0.02em;
+  color: var(--main-text);
 }
 
-#about .main_title span {
-  font-weight: 300;
+.section_head .view_all {
+  flex-shrink: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--main-color);
 }
 
-#about .content {
-  font-size: 23px;
+.section_head .view_all:hover {
+  color: var(--main-color-dark);
+}
+
+/* about */
+#about .about_title {
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--main-text);
+}
+
+#about .about_title span {
+  color: var(--main-color);
+}
+
+#about .about_lead {
+  margin-top: 18px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--main-text);
+}
+
+#about .about_text {
+  max-width: 820px;
+  margin-top: 20px;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 12px;
 }
 
-#about .content p {
+#about .about_text p {
   font-size: 16px;
-  color: #6c7e81;
-  font-weight: 400;
-  line-height: 1.4;
+  line-height: 1.75;
+  color: var(--sub-text);
 }
 
-#about .content p:nth-child(2) {
-  font-size: 16px;
-  color: #0b1e21;
-  font-weight: 400;
+#about .about_text p b {
+  font-weight: 700;
+  color: var(--main-text);
 }
 
-#about .content p:nth-child(3) {
-  font-size: 16px;
-  color: #0b1e21;
-  font-weight: 400;
-}
-
-#news {
-  background-color: #f8f8f8;
-  max-width: 5000px;
-  width: 100%;
-}
-
-#news .news_wrapper {
-  max-width: 1000px;
-  width: 100%;
-  padding: 50px 0;
+.home_chip {
   display: flex;
-  margin: 0 auto;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
-#news .news_wrapper .news_list_wrapper{
-  margin-top: 30px;
+
+.home_chip:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(16, 24, 40, 0.08);
+}
+
+/* news */
+#news {
+  max-width: none;
   width: 100%;
-}
-#news .news_wrapper ul li {
-  padding: 20px 0;
-  border-bottom: 1px solid #6c7e81;
-  font-size: 18px;
+  background-color: var(--bg-soft);
 }
 
-#news .news_wrapper ul li:first-child a {
-  color: #2c3137;
+#news .news_list {
+  border-top: 1px solid var(--line);
 }
 
-#news .news_wrapper ul li a {
-  color: #6c7e81;
+#news .news_list li {
+  border-bottom: 1px solid var(--line);
 }
 
-#news .news_wrapper ul li a:hover {
-  color: #2c3137;
+#news .news_list li a {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 4px;
 }
 
-#gallery {
-  padding: 60px 0;
+#news .news_list .news_date {
+  flex-shrink: 0;
+  width: 92px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--main-color);
 }
 
-#gallery .gallery_wrapper {
-  max-width: 1000px;
-  width: 100%;
-  margin: 0 auto;
-  margin-bottom: 80px;
+#news .news_list .news_title {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--main-text);
+  transition: color 0.15s;
+}
+
+#news .news_list li a:hover .news_title {
+  color: var(--main-color);
+}
+
+/* chips */
+.home_chip_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.home_chip .chip_photo {
+  height: 220px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-soft);
+}
+
+.home_chip .chip_photo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.home_chip .chip_meta {
+  padding: 16px 18px 18px;
+}
+
+.home_chip .chip_meta strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--main-text);
+}
+
+.home_chip .chip_meta > span {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--sub-text);
+}
+
+/* gallery */
+#gallery.home_section {
+  padding-top: 0;
 }
 
 #gallery .gallery_img_wrapper {
-  max-width: 1000px;
-  width: 100%;
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 10px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
 }
 
 #gallery .gallery_img_wrapper a {
-  width: auto;
-  height: 200px;
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
 }
 
 #gallery .gallery_img_wrapper a img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.35s;
+}
+
+#gallery .gallery_img_wrapper a:hover img {
+  transform: scale(1.05);
+}
+
+/* event title shown on hover */
+#gallery .gallery_caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 40px 16px 14px;
+  background: linear-gradient(transparent, rgba(10, 14, 20, 0.75));
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+#gallery .gallery_img_wrapper a:hover .gallery_caption {
+  opacity: 1;
+  transform: none;
 }
 
 /* scroll */
@@ -193,12 +305,34 @@ section {
   padding: 80px 0;
 }
 
+/* page title: small brand label + title + short accent bar */
 .sub_title {
-  font-family: "Arial", sans-serif;
-  color: #000;
-  font-weight: 400;
+  color: var(--main-text);
+  font-weight: 700;
   font-size: 40px;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
   text-align: center;
+}
+
+.sub_title::before {
+  content: "MERIT LAB";
+  display: block;
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--main-color);
+}
+
+.sub_title::after {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 3px;
+  margin: 22px auto 0;
+  border-radius: 3px;
+  background: var(--main-color);
 }
 
 /* member */
@@ -432,6 +566,346 @@ section {
     line-height: 26px;
 }
 
+/* research overview: hub diagram. The three area circles sit on the inner edges of the
+   panels around the MERIT logo, joined by lines; each panel shows sub-topic figures. */
+
+#research_overview {
+  max-width: 1160px;
+  width: 100%;
+  padding: 80px 20px 100px;
+}
+
+#research_overview .research_intro {
+  max-width: 640px;
+  margin: 28px auto 0;
+  text-align: center;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--sub-text);
+}
+
+.research_hub {
+  --hub-gap: 28px;
+  margin-top: 56px;
+  padding: 40px;
+  border-radius: 28px;
+  background: var(--bg-soft);
+  display: grid;
+  grid-template-columns: 1fr 150px 1fr;
+  row-gap: var(--hub-gap);
+}
+
+.research_hub .area {
+  display: block;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(16, 24, 40, 0.06);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.research_hub .area:hover {
+  border-color: var(--main-color);
+  box-shadow: 0 16px 36px rgba(0, 98, 228, 0.12);
+}
+
+/* room on the inner edges for the circles */
+.research_hub .area_bio {
+  grid-column: 1;
+  grid-row: 1;
+  padding-right: 74px;
+}
+
+.research_hub .area_eit {
+  grid-column: 3;
+  grid-row: 1;
+  padding-left: 74px;
+}
+
+.research_hub .area_wpt {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  padding-top: 74px;
+}
+
+/* on wide screens the circles name the areas */
+.research_hub .area_title {
+  display: none;
+}
+
+.research_hub .tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 14px;
+}
+
+/* the WPT figures differ in shape: wide ones get wide columns, all share one height */
+.research_hub .area_wpt .tiles {
+  grid-template-columns: 1.5fr 1.3fr 0.85fr 0.85fr;
+}
+
+.research_hub .area_wpt figure img {
+  aspect-ratio: auto;
+  height: 170px;
+}
+
+.research_hub figure {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.research_hub figure img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #fff;
+}
+
+.research_hub figcaption {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--main-color-dark);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.research_hub .hub {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  z-index: 2;
+}
+
+/* spans the top row plus the gap, so its bottom edge is the top edge of the lower panel */
+.research_hub .hub_layer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: calc(-1 * var(--hub-gap));
+  left: 0;
+}
+
+/* circles keep fixed distances: the cluster is as wide as the middle column (150px), its top edge
+   is the line through the two upper circles and its bottom edge the top of the lower panel */
+.research_hub .hub_cluster {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 235px;
+}
+
+.research_hub .hub_lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.research_hub .hub_lines line,
+.mini_hub .hub_lines line {
+  stroke: #B9C6D8;
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.research_hub .hub_logo,
+.mini_hub .hub_logo {
+  position: absolute;
+  left: 50%;
+  top: 105px;
+  width: 128px;
+  height: 128px;
+  padding: 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--main-color), var(--main-color-dark));
+  box-shadow: 0 10px 26px rgba(0, 74, 173, 0.3);
+  transform: translate(-50%, -50%);
+}
+
+.research_hub .hub_logo span,
+.mini_hub .hub_logo span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.research_hub .hub_logo img,
+.mini_hub .hub_logo img {
+  width: 78%;
+}
+
+.research_hub .hub_circle,
+.mini_hub .hub_circle {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 6px solid var(--main-color-dark);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(16, 24, 40, 0.12);
+  color: var(--main-text);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  transition: background 0.2s, color 0.2s;
+}
+
+.research_hub .hub_bio {
+  left: 0;
+  top: 0;
+}
+
+.research_hub .hub_eit {
+  left: 100%;
+  top: 0;
+}
+
+.research_hub .hub_wpt {
+  left: 50%;
+  top: 100%;
+}
+
+/* hovering a circle or its panel highlights the circle */
+.research_hub .hub_circle:hover,
+.mini_hub .hub_circle:hover,
+.research_hub:has(.area_bio:hover) .hub_bio,
+.research_hub:has(.area_eit:hover) .hub_eit,
+.research_hub:has(.area_wpt:hover) .hub_wpt {
+  background: var(--main-color-dark);
+  color: #fff;
+}
+
+/* home research: short text and a small hub of the three areas (full diagram on research.html).
+   Kept after the research hub rules so its positions override the shared circle and logo styles. */
+#home_research {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 56px;
+}
+
+#home_research .section_head {
+  flex: 1;
+  max-width: 500px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 0;
+}
+
+#home_research .research_lead {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--sub-text);
+}
+
+.mini_hub {
+  position: relative;
+  flex: none;
+  width: 360px;
+  height: 330px;
+  margin-right: 40px;
+}
+
+.mini_hub .hub_lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mini_hub .hub_logo {
+  left: 180px;
+  top: 135px;
+}
+
+.mini_hub .hub_bio {
+  left: 70px;
+  top: 70px;
+}
+
+.mini_hub .hub_eit {
+  left: 290px;
+  top: 70px;
+}
+
+.mini_hub .hub_wpt {
+  left: 180px;
+  top: 265px;
+}
+
+/* research detail pages: links to the other two areas and back to the overview */
+
+#research .research_more {
+  margin: 0 48px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+
+#research .research_more .label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--sub-text);
+}
+
+#research .research_more .links {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+#research .research_more .links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--main-text);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+#research .research_more .links a:hover {
+  border-color: var(--main-color);
+  color: var(--main-color);
+}
+
+#research .research_more .back {
+  display: inline-block;
+  margin-top: 28px;
+  font-size: 15px;
+  color: #8E8E8E;
+}
+
+#research .research_more .back:hover {
+  color: var(--main-color);
+}
+
 /* collaborators style */
 
 #collaborators{
@@ -449,9 +923,9 @@ section {
 }
 
 .collaborators_inner h5{
-  font-family: "Playfair", serif;
   font-size: 24px;
-  font-weight: 400;
+  font-weight: 700;
+  color: var(--main-text);
 }
 
 .p-t-80{
@@ -585,9 +1059,10 @@ section {
 }
 
 #publications .content_wrap .yearbox h3{
-  font-size: 40px;
-  font-family: "Playfair", serif;
-  color: #000000;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--main-text);
 }
 
 #publications .content_wrap .yearbox .title_wrap{
@@ -608,8 +1083,7 @@ section {
 }
 
 #publications .content_wrap .yearbox .title_wrap .title p{
-  font-family: "Roboto", serif;
-  color: var(--main-text); 
+  color: var(--main-text);
   font-size: 30px;
   font-weight: 400;
 }
@@ -623,12 +1097,12 @@ section {
 }
 
 #publications .content_wrap .content .tag{
-  padding: 10px 10px 8px 10px;
-  border-radius: 5px;
+  padding: 9px 10px 8px 10px;
+  border-radius: 6px;
   color: var(--main-color);
-  font-weight: 900;
-  font-size: 16px;
-  background-color: #FFF1F2;
+  font-weight: 700;
+  font-size: 15px;
+  background-color: var(--main-color-soft);
 }
 
 #publications .content_wrap .content p{
@@ -863,9 +1337,10 @@ section {
 
 .photo_year_title{
   font-size: 40px;
-  font-family: "Playfair", serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   text-align: right;
-  color: #0000002e;
+  color: #C9D0D9;
   margin-bottom: 20px;
   padding-top: 80px;
 }
@@ -886,29 +1361,47 @@ section {
 }
 
 .photowrap .container .box .thumbnail{
-  width: 271px;
-  height: 195px;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-soft);
 }
 
 .photowrap .container .box .thumbnail img{
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.photowrap .container a:hover .thumbnail img{
+  transform: scale(1.04);
 }
 
 .photowrap .container .box .title{
   font-size: 17px;
   font-weight: 600;
+  line-height: 1.4;
   color: var(--main-text);
-  letter-spacing: -0.5px;
-  margin: 15px 0 18px 0;
+  letter-spacing: -0.3px;
+  margin: 14px 0 8px 0;
+  /* long titles end with an ellipsis after two lines */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.15s;
+}
+
+.photowrap .container a:hover .title{
+  color: var(--main-color);
 }
 
 .photowrap .container .box .date{
   font-size: 14px;
-  font-weight: 300;
-  color: var(--main-text);
-  letter-spacing: -0.5px;
+  font-weight: 400;
+  color: var(--sub-text);
 }
 
 /* photo-detail */
@@ -934,15 +1427,17 @@ section {
 }
 
 #depth_photo .photo_detail_wrap .title p{
-  font-size: 30px;
-  font-weight: 600;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
   color: var(--main-text);
 }
 
-#depth_photo .photo_detail_wrap .title span{
-  font-size: 16px;
-  font-weight: 300;
-  color: #6B7280;
+#depth_photo .photo_detail_wrap .title > span{
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--main-color);
 }
 
 #depth_photo .photo_detail_wrap .content{
@@ -970,14 +1465,23 @@ section {
 }
 
 #depth_photo .photo_detail_wrap .content p{
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 400;
-  color: var(--main-text);
-  margin: 40px 0;
+  color: #3A4048;
+  margin: 28px 0;
   text-align: center;
-  line-height: 1.4;
-  max-width: 850px;
+  line-height: 1.8;
+  max-width: 760px;
   width: 100%;
+}
+
+/* story text was wrapped in <b style="font-weight:700"> everywhere; read it at normal weight */
+#depth_photo .photo_detail_wrap .content p b{
+  font-weight: inherit !important;
+}
+
+#depth_photo .photo_detail_wrap .content img{
+  border-radius: 10px;
 }
 
 #depth_photo .photo_detail_wrap .content ul{
@@ -1296,6 +1800,51 @@ section {
   #member, #research, #publications, #depth_news, #contact, #chip_gallery{
     padding: 40px 20px;
   }
+  #research_overview{
+    padding: 40px 20px 64px;
+  }
+  .research_hub{
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+    margin-top: 32px;
+    padding: 14px;
+    border-radius: 20px;
+  }
+  .research_hub .hub{
+    display: none;
+  }
+  .research_hub .area_bio,
+  .research_hub .area_eit,
+  .research_hub .area_wpt{
+    grid-column: auto;
+    grid-row: auto;
+    padding: 18px;
+  }
+  .research_hub .area_title{
+    display: block;
+    margin-bottom: 14px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--main-text);
+  }
+  .research_hub .area_title::after{
+    content: " →";
+    color: var(--main-color);
+  }
+  .research_hub .area_wpt .tiles{
+    grid-template-columns: 1fr 1fr;
+  }
+  .research_hub .area_wpt figure img{
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+  #research .research_more{
+    margin: 0;
+  }
+  #research .research_more .links{
+    grid-template-columns: 1fr;
+  }
   #chip_gallery .chip_grid{
     gap: 40px 20px;
     margin-top: 30px;
@@ -1329,43 +1878,63 @@ section {
   }
   #main_img > img{
     height: 100%;
+    /* the lab name is printed on the left side of the hero image */
+    object-position: left center;
   }
   /* home */
-  #about{
-    display: flex;
+  .home_section{
+    padding: 64px 20px;
+  }
+  #gallery.home_section{
+    padding-top: 0;
+  }
+  .section_head{
+    margin-bottom: 24px;
+  }
+  .section_head .section_title{
+    font-size: 26px;
+  }
+  #home_research{
     flex-direction: column;
-    padding: 80px 20px;
+    align-items: stretch;
+    gap: 36px;
   }
-  #about .main_title h3{
-    font-size: 60px;
+  #home_research .section_head{
+    max-width: none;
   }
-  #about .content p{
-    font-size: 14px;
+  .mini_hub{
+    margin: 0 auto;
   }
-  #about .content p:nth-child(2) {
-    font-size: 14px;
+  #about .about_title{
+    font-size: 40px;
   }
-  #news .news_wrapper{
-    display: flex;
-    flex-direction: column;
-    padding: 60px 20px;
+  #about .about_lead{
+    font-size: 17px;
   }
-  #news .news_wrapper ul li{
+  #about .about_text p{
     font-size: 15px;
   }
-  #news .news_wrapper ul li a{
-    line-height: 1.3;
+  .home_chip_grid{
+    grid-template-columns: 1fr;
   }
-
-  #gallery{
-    padding: 60px 10px;
+  #news .news_list li a{
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
   }
-
+  #news .news_list .news_title{
+    font-size: 15px;
+  }
   #gallery .gallery_img_wrapper{
-    gap: 10px;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
   }
-  #gallery .gallery_img_wrapper a{
-    height: 158px;
+  /* no hover on touch screens: keep the titles visible */
+  #gallery .gallery_caption{
+    opacity: 1;
+    transform: none;
+    padding: 28px 10px 8px;
+    font-size: 12px;
   }
 
   .sub_title{
@@ -1529,5 +2098,14 @@ section {
   }
   #contact .tel_info .tel p{
     font-size: 15px;
+  }
+}
+
+/* very narrow phones: the 360px home hub is scaled down to fit */
+@media (max-width: 420px) {
+  .mini_hub {
+    transform: scale(0.86);
+    transform-origin: top center;
+    margin-bottom: -46px;
   }
 }

@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="/static/css/reset.css" />
     <link rel="stylesheet" href="/static/css/style.css" />
     <link rel="stylesheet" href="/static/css/header.css" />
+    <!-- EN / 한국어 (sets <html lang> before the page paints) -->
+    <script src="/static/js/lang.js"></script>
     <link rel="icon" href="/static/favicon/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,7 +20,7 @@
     <header></header>
 
     <section id="chip_gallery">
-      <h2 class="sub_title">Chip Gallery</h2>
+      <h2 class="sub_title"><span data-lang="en">Chip Gallery</span><span data-lang="ko">칩 갤러리</span></h2>
       <article class="chip_card">
         <div class="chip_head">
           <span class="chip_no">#2</span>
@@ -29,10 +31,11 @@
         </div>
         <!-- 칩 사진 -->
         <img class="chip_img" src="/static/img/chip/chip_M18293.png" alt="Impedance Measurement IC micrograph" />
-        <h4>제작 참여</h4>
-        <p>김영지</p>
+        <h4><span data-lang="en">Contributors</span><span data-lang="ko">제작 참여</span></h4>
+        <p data-lang="en">Yeongji Kim</p>
+        <p data-lang="ko">김영지</p>
       </article>
-      <a class="chip_back" href="./chip_gallery.html">← Chip Gallery</a>
+      <a class="chip_back" href="./chip_gallery.html"><span data-lang="en">← Chip Gallery</span><span data-lang="ko">← 칩 갤러리</span></a>
     </section>
 
     <footer></footer>

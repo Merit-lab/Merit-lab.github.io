@@ -1,23 +1,24 @@
 /* Header */
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 header {
-  /* position: absolute;
+  /* stays on top while scrolling */
+  position: sticky;
   top: 0;
-  left: 0; */
+  z-index: 1000;
   padding: 0 50px;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   max-width: 50000px;
   margin: 0 auto;
   width: 100%;
   box-sizing: border-box;
-  height: 60px; 
+  height: 64px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #e5e5e5;
-  font-family: "Poppins", sans-serif;
-  font-weight: 400;
+  border-bottom: 1px solid var(--line);
+  font-weight: 500;
 }
 
 /* LOGO */
@@ -34,6 +35,36 @@ header .logo {
 /* Dropdown Nav */
 header nav {
   float: right;
+  margin-left: auto;
+}
+
+/* EN / KR switch */
+.lang_switch {
+  flex-shrink: 0;
+  display: inline-flex;
+  margin-left: 14px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+}
+
+.lang_switch button {
+  padding: 5px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sub-text);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+html:not([lang="ko"]) .lang_switch [data-set-lang="en"],
+html[lang="ko"] .lang_switch [data-set-lang="ko"] {
+  background: var(--main-color);
+  color: #fff;
 }
 
 /* UL */
@@ -55,8 +86,9 @@ header nav ul li.sub-menu:before {
   font-family: fontAwesome;
   position: absolute;
   line-height: 50px;
-  color: #000;
-  right: 5px;
+  color: var(--sub-text);
+  font-size: 13px;
+  right: 6px;
   cursor: pointer;
 }
 
@@ -69,9 +101,11 @@ header nav ul li ul {
   left: 0;
   background: #fff;
   display: none;
+  padding: 6px 0;
+  border: 1px solid var(--line);
   border-top: 2px solid var(--main-color);
-  box-shadow: 0px 4px 15px #0000001a;
-  border-radius: 2px;
+  box-shadow: 0 12px 30px rgba(16, 24, 40, 0.10);
+  border-radius: 0 0 10px 10px;
 }
 
 header nav ul li.active ul {
@@ -88,15 +122,49 @@ header nav ul li a {
   height: 50px;
   line-height: 50px;
   padding: 0 20px;
-  color: #000;
+  color: var(--main-text);
+  font-size: 15px;
   text-decoration: none;
   display: block;
+  transition: color 0.15s;
+}
+
+header nav ul li ul li a {
+  height: 42px;
+  line-height: 42px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--sub-text);
 }
 
 header nav ul li a:hover,
 header nav ul li a.active {
   color: var(--main-color);
-  background: #fff;
+}
+
+header nav ul li ul li a:hover {
+  background: var(--bg-soft);
+}
+
+/* the page being viewed (set by header.html) */
+header nav > ul > li.current > a {
+  color: var(--main-color);
+}
+
+header nav > ul > li.current > a::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--main-color);
+}
+
+header nav ul li ul li a.current {
+  color: var(--main-color);
+  font-weight: 600;
 }
 
 /* Toggle Button */
@@ -113,14 +181,15 @@ header nav ul li a.active {
 /* footer */
 footer {
   width: 100%;
-  background-color: #f3f3f6;
+  background-color: var(--bg-soft);
+  border-top: 1px solid var(--line);
 }
 
 .f_wrapper {
   max-width: 1000px;
   width: 100%;
   margin: 0 auto;
-  padding: 40px 0;
+  padding: 44px 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -144,37 +213,51 @@ footer {
 .f_wrapper .f_info p {
   font-size: 14px;
   font-weight: 400;
-  color: #1e1e1e;
+  color: var(--sub-text);
 }
 
 .f_wrapper .f_info p:nth-child(1) {
   font-size: 16px;
-  font-weight: 600;
-  color: #1e1e1e;
+  font-weight: 700;
+  color: var(--main-text);
 }
 
 .f_wrapper .copyright span {
-  font-size: 11px;
-  color: #787778;
+  font-size: 12px;
+  color: #8A929C;
   font-weight: 400;
 }
 
 @media (max-width: 1300px) {
   header {
-    padding: 0 10px 0 0;
+    padding: 0 20px;
   }
 }
 /* 좁은 데스크톱: 메뉴가 한 줄에 들어가도록 간격 축소 (오른쪽은 드롭다운 화살표 자리) */
 @media (min-width: 992px) and (max-width: 1300px) {
   header nav > ul > li > a {
-    padding: 0 16px 0 10px;
+    padding: 0 15px 0 8px;
+    font-size: 14px;
     white-space: nowrap;
+  }
+  header nav > ul > li.current > a::after {
+    left: 8px;
+    right: 15px;
   }
 }
 /* 반응형 */
 @media (max-width: 991px) {
   header {
-    padding: 0 10px 0 0;
+    padding: 0 16px;
+  }
+
+  header nav > ul > li.current > a::after {
+    display: none;
+  }
+
+  .lang_switch {
+    margin-left: auto;
+    margin-right: 14px;
   }
 
   .menu-toggle {
@@ -184,9 +267,10 @@ footer {
   header nav {
     position: absolute;
     width: 100%;
-    height: calc(100vh - 50px);
+    height: calc(100vh - 64px);
+    overflow-y: auto;
     background: #fff;
-    top: 59px;
+    top: 63px;
     left: -100%;
     transition: 0.5s;
     border-top: 1px solid rgba(0, 0, 0, 0.2);

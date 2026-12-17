@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="/static/css/reset.css" />
     <link rel="stylesheet" href="/static/css/style.css" />
     <link rel="stylesheet" href="/static/css/header.css" />
+    <!-- EN / 한국어 (sets <html lang> before the page paints) -->
+    <script src="/static/js/lang.js"></script>
     <!-- favicon -->
     <link rel="icon" href="/static/favicon/favicon.ico">
     <!-- font -->
@@ -25,7 +27,7 @@
   <body>
     <header></header>
    <section id="research">
-        <h2 class="sub_title">Impedance Measurement</h2>
+        <h2 class="sub_title"><span data-lang="en">Impedance Measurement</span><span data-lang="ko">임피던스 측정</span></h2>
         <div class="tabs">
             <input type="radio" name="tab" id="tab1" checked="checked" />
             <label for="tab1">Electrical Impedance Tomography (EIT)</label>
@@ -62,6 +64,15 @@
               </div>
             </div>
           </div>
+        <!-- 다른 연구 분야 / 연구 개요로 돌아가기 -->
+        <div class="research_more">
+          <p class="label"><span data-lang="en">OTHER RESEARCH</span><span data-lang="ko">다른 연구 분야</span></p>
+          <div class="links">
+            <a href="./research_1.html"><span><span data-lang="en">Biomedical IC and Systems</span><span data-lang="ko">바이오메디컬 IC 및 시스템</span></span><span>→</span></a>
+            <a href="./research_3.html"><span><span data-lang="en">Wireless Power Transfer System Design</span><span data-lang="ko">무선 전력 전송 시스템 설계</span></span><span>→</span></a>
+          </div>
+          <a class="back" href="./research.html"><span data-lang="en">← All research</span><span data-lang="ko">← 전체 연구 분야</span></a>
+        </div>
    </section>
     <footer></footer>
     <script>
