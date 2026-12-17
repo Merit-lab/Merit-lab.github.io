@@ -13,7 +13,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     
     <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
-    <script src="//cdn.jsdelivr.net/npm/jquery.marquee@1.6.0/jquery.marquee.min.js" type="text/javascript"></script>
   </head>
   <body>
     <header></header>
@@ -35,23 +34,13 @@
       </div>
     </section>
 
-    <footer>
-      <div class="f_wrapper">
-        <div class="f_info">
-          <p>MERIT Lab</p>
-          <p>Contact : Prof. Soon-jae Kweon (sj.kweon@catholic.ac.kr)</p>
-          <p>43 Jibong-ro, Wonmi-gu, Bucheon-si, Gyeonggi-do</p>
-        </div>
-        <div class="copyright">
-          <span>© MicroElectronics based on Remarkable Integrated circuits Technology. ALL RIGHTS RESERVED.</span>
-        </div>
-      </div>
-    </footer>
+    <footer></footer>
 
     <script>
       $(document).ready(function () {
         // 헤더 로드
         $("header").load("header.html");
+        $("footer").load("footer.html");
 
         $(".menu-toggle").click(function () {
           $("nav").toggleClass("active");

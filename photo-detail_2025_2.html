@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Photos</title>
+    <title>Photos | MERIT Lab</title>
     <!-- css -->
     <link rel="stylesheet" href="/static/css/reset.css" />
     <link rel="stylesheet" href="/static/css/style.css" />
@@ -17,30 +17,12 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
-    <!-- js -->
-    <script src="/static/js/header.js"></script>
     <!-- 제이쿼리 -->
     <script
       src="https://code.jquery.com/jquery-3.7.1.js"
       integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
       crossorigin="anonymous"
     ></script>
-    <script
-      src="//cdn.jsdelivr.net/npm/jquery.marquee@1.6.0/jquery.marquee.min.js"
-      type="text/javascript"
-    ></script>
-    <!-- header -->
-    <link
-      href="https://www.jqueryscript.net/css/jquerysctipttop.css"
-      rel="stylesheet"
-      type="text/css"
-    />
-    <link
-      href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
-      rel="stylesheet"
-      integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN"
-      crossorigin="anonymous"
-    />
   </head>
   <body>
     <header></header>
@@ -55,7 +37,7 @@
             <img src="/static/img/photos/2025/KIEES/photos_2025_kiees1.jpg">
             <span class="explanation"></span>
         </div>
-            <p> <b style="font-weight:700;"> 2월 12일부터 15일까지는 제주 ICC에서 전자파학회 동계종합학술대회가 열렸습니다! </p>
+            <p> <b style="font-weight:700;"> 2월 12일부터 15일까지는 제주 ICC에서 전자파학회 동계종합학술대회가 열렸습니다! </b></p>
             <div class="one-img">
               <div>
                 <img src="/static/img/photos/2025/KIEES/photos_2025_kiees2.jpg">
@@ -84,23 +66,8 @@
           <p> <b style="font-weight:700;">MERIT Lab 화이팅! 💕💕</b></p>
       </div>
       </div>
-      </div>
     </section>
-    <footer>
-      <div class="f_wrapper">
-        <div class="f_info">
-          <p>MERIT Lab</p>
-          <p>Contact : Prof. Soon-jae Kweon (sj.kweon@catholic.ac.kr)</p>
-          <p>43 Jibong-ro, Wonmi-gu, Bucheon-si, Gyeonggi-do</p>
-        </div>
-        <div class="copyright">
-          <span
-            >© MicroElectronics based on Remarkable Integrated circuits
-            Technology. ALL RIGHTS RESERVED.</span
-          >
-        </div>
-      </div>
-    </footer>
+    <footer></footer>
     <script>
       $(document).ready(function () {
         $(".menu-toggle").click(function () {
@@ -127,6 +94,7 @@
     <script>
         $(function () {
             $("header").load("header.html");
+            $("footer").load("footer.html");
         });
     </script>
   </body>
