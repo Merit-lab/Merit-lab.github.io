@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Wireless Power Transfer System Design | MERIT Lab</title>
+    <title>On-device AI Integrated Systems | MERIT Lab</title>
     <!-- css -->
     <link rel="stylesheet" href="/static/css/reset.css" />
     <link rel="stylesheet" href="/static/css/style.css" />
@@ -27,62 +27,21 @@
   <body>
     <header></header>
    <section id="research">
-        <h2 class="sub_title"><span data-lang="en">Wireless Power Transfer System Design</span><span data-lang="ko">무선 전력 전송 시스템 설계</span></h2>
+        <h2 class="sub_title"><span data-lang="en">On-device AI Integrated Systems</span><span data-lang="ko">온디바이스 AI 통합 시스템</span></h2>
         <div class="tabs">
             <input type="radio" name="tab" id="tab1" checked="checked" />
-            <label for="tab1">AI-Driven Automated Coil Co-optimization for WPT</label>
-  
-            <input type="radio" name="tab" id="tab2" />
-            <label for="tab2">In-vivo Application of Hybrid WPT and Energy Harvesting Systems</label>
+            <label for="tab1">Deep-learning Sleep Staging</label>
 
             <div class="tab-content-wrapper">
               <div id="tab-content-1" class="tab-content">
                 <div class="research_inner">
                     <p class="setence">
-                      Designing Wireless Power Transfer (WPT) coils for implantable medical devices requires balancing stringent physical constraints with optimal electrical performance. 
-                      Our laboratory has developed an advanced iterative co-optimization framework that systematically bridges geometrical parameter sweeping with system-level electrical performance evaluations.
+                      The continuous data streams acquired by our multi-modal sensors are wirelessly transmitted via BLE and processed using stacked LSTM and Capsule Network architectures. 
+                      Our deep learning models are optimized for continuous physiological time-series data, achieving an outstanding 85.75% accuracy in classifying light sleep stages over full 8-hour sleep cycles. 
+                      This translates raw auditory and neural metrics into actionable health intelligence.
                     </p>
-                    <img class="research_img" src="/static/img/reseach/research_WPT2.png">
-                    <p class="setence">
-                      The core of our methodology is an automated loop driven by Physics-Informed Neural Networks (PINNs). 
-                      The process begins with user-defined specifications, including maximum Rx outer diameter, resonance frequency, coil distance, and tissue properties.
-                      We perform comprehensive geometric sweeps across both Tx and Rx coils—varying parameters 
-                      such as outer diameter (<span style="display:inline-block; transform:skewX(-15deg);">Dₒᵤₜ</span>), 
-                      trace width (<span style="display:inline-block; transform:skewX(-15deg);">w</span>), spacing (<span style="display:inline-block; transform:skewX(-15deg);">s</span>), 
-                      and number of turns (<span style="display:inline-block; transform:skewX(-15deg);">N</span>).
-                      Traditional analytical models often fall short in complex biological environments. 
-                      To overcome this, our PINN-enhanced models—pre-trained on extensive simulation and experimental data—refine the calculation of 
-                      fundamental electrical parameters (<span style="display:inline-block; transform:skewX(-15deg);">L, R, C, k</span>) 
-                      and accurately predict tissue-induced parasitic effects (<span style="display:inline-block; transform:skewX(-15deg);">Cₜᵢₛₛᵤₑ</span> and <span style="display:inline-block; transform:skewX(-15deg);">Rₜᵢₛₛᵤₑ</span>).
-                    </p>
-                    <p class="setence">
-                      Through this iterative loop, the refined parameters are continuously fed into system-level performance calculators. 
-                      Depending on the specific clinical requirement, our algorithm actively assesses and diverges into specialized optimization paths, 
-                      ultimately generating customized coil designs optimized for either maximum Power Transfer Efficiency (PTE) or maximum Power Delivered to the Load (PDL).
-                    </p>
+                    <img class="research_img" src="/static/img/reseach/research_SSME2.png">
                 </div>
-              </div>
-              <div id="tab-content-2" class="tab-content">
-                <div class="research_inner">
-                  <p class="setence">
-                    The clinical translation of electromedicine is frequently hindered by the surgical burden of replacing depleted batteries and the inherently large volume of conventional implantable devices. 
-                    Our research addresses this challenge by proposing a hybrid charging architecture that reduces the required battery volume by up to 80% while maintaining robust operational capability.
-                  </p>
-                  <img class="research_img" src="/static/img/reseach/research_WPT1.png">
-                  <p class="setence">
-                    To compensate for the reduced battery capacity, we integrate continuous internal Energy Harvesting (EH) with fast-charging WPT. 
-                    While in vivo EH technologies like Triboelectric Nanogenerators (TENG) and Magnetoelastic Generators (MEG) provide a continuous power source, 
-                    they are limited by low output power (requiring hours to days for charging). We resolve this limitation by seamlessly incorporating our optimized WPT system, 
-                    which is capable of delivering high power for rapid charging within minutes.
-                  </p>
-                  <p class="setence">
-                    The core of this application is our custom-designed Power Management Integrated Circuit (PMIC). 
-                    The system architecture features a smart selection circuit that efficiently manages multiple rectified inputs (TEEH, MEEH, and WPT), 
-                    routing stable power to the central controller and battery.
-                    To validate clinical feasibility, our fully fabricated charge systems—including the Tx/Rx coils and PMIC—are rigorously evaluated through in vivo charging tests utilizing murine models. 
-                    These tests confirm not only the rapid voltage charging curves of the supercapacitors and batteries but also ensure strict adherence to thermal safety limits during active power transfer.
-                  </p>
-              </div>
               </div>
             </div>
           </div>
@@ -90,8 +49,8 @@
         <div class="research_more">
           <p class="label"><span data-lang="en">OTHER RESEARCH</span><span data-lang="ko">다른 연구 분야</span></p>
           <div class="links">
-            <a href="./research_1.html"><span><span data-lang="en">Biomedical IC and Systems</span><span data-lang="ko">바이오메디컬 IC 및 시스템</span></span><span>→</span></a>
-            <a href="./research_2.html"><span><span data-lang="en">Impedance Measurement</span><span data-lang="ko">임피던스 측정</span></span><span>→</span></a>
+            <a href="./research_1.html"><span><span data-lang="en">Biomedical·Environmental Systems</span><span data-lang="ko">바이오메디컬·환경 시스템</span></span><span>→</span></a>
+            <a href="./research_2.html"><span><span data-lang="en">Wireless Systems</span><span data-lang="ko">무선 시스템</span></span><span>→</span></a>
           </div>
           <a class="back" href="./research.html"><span data-lang="en">← All research</span><span data-lang="ko">← 전체 연구 분야</span></a>
         </div>
@@ -109,7 +68,6 @@
         });
       });
     </script>
-
     <script>
         $(function () {
             $("header").load("header.html");

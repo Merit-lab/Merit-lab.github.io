@@ -28,53 +28,64 @@
       <p class="research_intro" data-lang="en">We design semiconductor integrated circuits and miniaturized systems for biomedical and environmental applications, from circuit-level innovation to full system integration.</p>
       <p class="research_intro" data-lang="ko">바이오메디컬 및 환경 응용을 위한 반도체 집적회로와 소형 시스템을, 회로 수준의 혁신부터 전체 시스템 통합까지 설계하고 구현합니다.</p>
 
-      <!-- 연구 분야 한눈에 보기: 가운데 MERIT 로고와 세 분야 원, 분야별 대표 그림. 원이나 그림 칸을 누르면 해당 연구 페이지로 이동 -->
+      <!-- 연구 분야 한눈에 보기: 가운데 MERIT 로고와 세 분야 원(위 1개, 아래 2개), 분야별 대표 그림.
+           원이나 그림 칸을 누르면 해당 연구 페이지로 이동. 그림의 --r 값은 그림의 가로/세로 비율 -->
       <div class="research_hub">
-      <a class="area area_bio" href="./research_1.html">
-        <h3 class="area_title"><span data-lang="en">Biomedical IC and Systems</span><span data-lang="ko">바이오메디컬 IC 및 시스템</span></h3>
-        <div class="tiles">
-            <figure><img src="/static/img/reseach/overview/bio_ic.jpg" alt="Multi-modal AFE IC" loading="lazy" /><figcaption><span data-lang="en">Multi-modal AFE IC</span><span data-lang="ko">다중 모드 AFE IC</span></figcaption></figure>
-            <figure><img src="/static/img/reseach/overview/bio_earable.jpg" alt="Earable Sensing" loading="lazy" /><figcaption><span data-lang="en">Earable Sensing</span><span data-lang="ko">이어러블 센싱</span></figcaption></figure>
-            <figure><img src="/static/img/reseach/overview/bio_ecg.jpg" alt="In-ear ECG Acquisition" loading="lazy" /><figcaption><span data-lang="en">In-ear ECG Acquisition</span><span data-lang="ko">귀에서의 ECG 측정</span></figcaption></figure>
-            <figure><img src="/static/img/reseach/overview/bio_dl.jpg" alt="Deep-learning Sleep Staging" loading="lazy" /><figcaption><span data-lang="en">Deep-learning Sleep Staging</span><span data-lang="ko">딥러닝 수면 단계 분류</span></figcaption></figure>
-        </div>
-      </a>
+        <a class="area area_bio" href="./research_1.html">
+          <h3 class="area_title"><span data-lang="en">Biomedical·Environmental Systems</span><span data-lang="ko">바이오메디컬·환경 시스템</span></h3>
+          <div class="tiles">
+            <div class="tile_row">
+              <figure style="--r:0.98"><img src="/static/img/reseach/overview/bio_ic.jpg" alt="Multi-modal AFE IC" loading="lazy" /><figcaption><span data-lang="en">Multi-modal AFE IC</span><span data-lang="ko">다중 모드 AFE IC</span></figcaption></figure>
+              <figure style="--r:1.1"><img src="/static/img/reseach/overview/bio_earable.jpg" alt="Earable Sensing" loading="lazy" /><figcaption><span data-lang="en">Earable Sensing</span><span data-lang="ko">이어러블 센싱</span></figcaption></figure>
+              <figure style="--r:1.21"><img src="/static/img/reseach/overview/bio_ecg.jpg" alt="In-ear ECG Acquisition" loading="lazy" /><figcaption><span data-lang="en">In-ear ECG Acquisition</span><span data-lang="ko">귀에서의 ECG 측정</span></figcaption></figure>
+              <figure style="--r:1.35"><img src="/static/img/reseach/overview/eit_ic.jpg" alt="EIT IC Design" loading="lazy" /><figcaption><span data-lang="en">EIT IC Design</span><span data-lang="ko">EIT IC 설계</span></figcaption></figure>
+            </div>
+            <div class="tile_row">
+              <figure class="wide" style="--r:2.52"><img src="/static/img/reseach/overview/eit_lung.jpg" alt="Lung Ventilation Monitoring" loading="lazy" /><figcaption><span data-lang="en">Lung Ventilation Monitoring</span><span data-lang="ko">폐 환기 모니터링</span></figcaption></figure>
+              <figure style="--r:1.64"><img src="/static/img/reseach/overview/eit_board.jpg" alt="Board-level EIT System" loading="lazy" /><figcaption><span data-lang="en">Board-level EIT System</span><span data-lang="ko">보드 수준 EIT 시스템</span></figcaption></figure>
+              <figure style="--r:1.31"><img src="/static/img/reseach/overview/eit_breast.jpg" alt="Breast Cancer Detection" loading="lazy" /><figcaption><span data-lang="en">Breast Cancer Detection</span><span data-lang="ko">유방암 검출</span></figcaption></figure>
+            </div>
+          </div>
+        </a>
 
         <div class="hub">
           <div class="hub_layer">
             <div class="hub_cluster">
               <svg class="hub_lines" viewBox="0 0 150 235" aria-hidden="true">
-                <line x1="0" y1="0" x2="150" y2="0" />
-                <line x1="0" y1="0" x2="75" y2="235" />
-                <line x1="150" y1="0" x2="75" y2="235" />
+                <line x1="75" y1="0" x2="0" y2="235" />
+                <line x1="75" y1="0" x2="150" y2="235" />
+                <line x1="0" y1="235" x2="150" y2="235" />
               </svg>
               <div class="hub_logo"><span><img src="/static/img/merit_logo.png" alt="MERIT Lab" /></span></div>
-              <a class="hub_circle hub_bio" href="./research_1.html"><span data-lang="en">Biomedical<br />IC &amp; Systems</span><span data-lang="ko">바이오메디컬<br />IC 및 시스템</span></a>
-              <a class="hub_circle hub_eit" href="./research_2.html"><span data-lang="en">Impedance<br />Measurement</span><span data-lang="ko">임피던스<br />측정</span></a>
-              <a class="hub_circle hub_wpt" href="./research_3.html"><span data-lang="en">Wireless<br />Power<br />Transfer</span><span data-lang="ko">무선 전력<br />전송</span></a>
+              <a class="hub_circle hub_bio" href="./research_1.html"><span data-lang="en">Biomedical·<br />Environmental<br />Systems</span><span data-lang="ko">바이오메디컬·<br />환경 시스템</span></a>
+              <a class="hub_circle hub_wl" href="./research_2.html"><span data-lang="en">Wireless<br />Systems</span><span data-lang="ko">무선<br />시스템</span></a>
+              <a class="hub_circle hub_ai" href="./research_3.html"><span data-lang="en">On-device AI<br />Integrated<br />Systems</span><span data-lang="ko">온디바이스 AI<br />통합 시스템</span></a>
             </div>
           </div>
         </div>
 
-      <a class="area area_eit" href="./research_2.html">
-        <h3 class="area_title"><span data-lang="en">Impedance Measurement</span><span data-lang="ko">임피던스 측정</span></h3>
-        <div class="tiles">
-            <figure><img src="/static/img/reseach/overview/eit_lung.jpg" alt="Lung Ventilation Monitoring" loading="lazy" /><figcaption><span data-lang="en">Lung Ventilation Monitoring</span><span data-lang="ko">폐 환기 모니터링</span></figcaption></figure>
-            <figure><img src="/static/img/reseach/overview/eit_board.jpg" alt="Board-level EIT System" loading="lazy" /><figcaption><span data-lang="en">Board-level EIT System</span><span data-lang="ko">보드 수준 EIT 시스템</span></figcaption></figure>
-            <figure><img src="/static/img/reseach/overview/eit_breast.jpg" alt="Breast Cancer Detection" loading="lazy" /><figcaption><span data-lang="en">Breast Cancer Detection</span><span data-lang="ko">유방암 검출</span></figcaption></figure>
-            <figure><img src="/static/img/reseach/overview/eit_ic.jpg" alt="EIT IC Design" loading="lazy" /><figcaption><span data-lang="en">EIT IC Design</span><span data-lang="ko">EIT IC 설계</span></figcaption></figure>
-        </div>
-      </a>
+        <a class="area area_wl" href="./research_2.html">
+          <h3 class="area_title"><span data-lang="en">Wireless Systems</span><span data-lang="ko">무선 시스템</span></h3>
+          <div class="tiles">
+            <div class="tile_row">
+              <figure style="--r:1.63"><img src="/static/img/reseach/overview/wpt_wpt.jpg" alt="Wireless Power Transfer" loading="lazy" /><figcaption><span data-lang="en">Wireless Power Transfer</span><span data-lang="ko">무선 전력 전송</span></figcaption></figure>
+              <figure style="--r:2.76"><img src="/static/img/reseach/overview/wpt_coil.jpg" alt="AI-driven Coil Co-optimization" loading="lazy" /><figcaption><span data-lang="en">AI-driven Coil Co-optimization</span><span data-lang="ko">AI 기반 코일 공동 최적화</span></figcaption></figure>
+            </div>
+            <div class="tile_row">
+              <figure style="--r:1.88"><img src="/static/img/reseach/overview/wpt_mmwave.jpg" alt="mmWave WPT" loading="lazy" /><figcaption><span data-lang="en">mmWave WPT</span><span data-lang="ko">밀리미터파 무선 전력 전송</span></figcaption></figure>
+              <figure style="--r:1.69"><img src="/static/img/reseach/overview/wpt_cavity.jpg" alt="Cavity WPT FOD" loading="lazy" /><figcaption><span data-lang="en">Cavity WPT FOD</span><span data-lang="ko">캐비티 WPT 이물질 검출</span></figcaption></figure>
+            </div>
+          </div>
+        </a>
 
-      <a class="area area_wpt" href="./research_3.html">
-        <h3 class="area_title"><span data-lang="en">Wireless Power Transfer System Design</span><span data-lang="ko">무선 전력 전송 시스템 설계</span></h3>
-        <div class="tiles">
-            <figure><img src="/static/img/reseach/overview/wpt_coil.jpg" alt="AI-driven Coil Co-optimization" loading="lazy" /><figcaption><span data-lang="en">AI-driven Coil Co-optimization</span><span data-lang="ko">AI 기반 코일 공동 최적화</span></figcaption></figure>
-            <figure><img src="/static/img/reseach/overview/wpt_wpt.jpg" alt="Wireless Power Transfer" loading="lazy" /><figcaption><span data-lang="en">Wireless Power Transfer</span><span data-lang="ko">무선 전력 전송</span></figcaption></figure>
-            <figure><img src="/static/img/reseach/overview/wpt_eh.jpg" alt="Hybrid Energy Harvesting" loading="lazy" /><figcaption><span data-lang="en">Hybrid Energy Harvesting</span><span data-lang="ko">하이브리드 에너지 하베스팅</span></figcaption></figure>
-            <figure><img src="/static/img/reseach/overview/wpt_invivo.jpg" alt="In-vivo Charging Test" loading="lazy" /><figcaption><span data-lang="en">In-vivo Charging Test</span><span data-lang="ko">생체 내 충전 실험</span></figcaption></figure>
-        </div>
-      </a>
+        <a class="area area_ai" href="./research_3.html">
+          <h3 class="area_title"><span data-lang="en">On-device AI Integrated Systems</span><span data-lang="ko">온디바이스 AI 통합 시스템</span></h3>
+          <div class="tiles">
+            <div class="tile_row">
+              <figure class="wide" style="--r:2.42"><img src="/static/img/reseach/overview/bio_dl.jpg" alt="Deep-learning Sleep Staging" loading="lazy" /><figcaption><span data-lang="en">Deep-learning Sleep Staging</span><span data-lang="ko">딥러닝 수면 단계 분류</span></figcaption></figure>
+            </div>
+          </div>
+        </a>
       </div>
     </section>
     <footer></footer>

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Impedance Measurement | MERIT Lab</title>
+    <title>Wireless Systems | MERIT Lab</title>
     <!-- css -->
     <link rel="stylesheet" href="/static/css/reset.css" />
     <link rel="stylesheet" href="/static/css/style.css" />
@@ -27,39 +27,107 @@
   <body>
     <header></header>
    <section id="research">
-        <h2 class="sub_title"><span data-lang="en">Impedance Measurement</span><span data-lang="ko">임피던스 측정</span></h2>
+        <h2 class="sub_title"><span data-lang="en">Wireless Systems</span><span data-lang="ko">무선 시스템</span></h2>
         <div class="tabs">
             <input type="radio" name="tab" id="tab1" checked="checked" />
-            <label for="tab1">Electrical Impedance Tomography (EIT)</label>
+            <label for="tab1">AI-Driven Automated Coil Co-optimization for WPT</label>
+
+            <input type="radio" name="tab" id="tab2" />
+            <label for="tab2">In-vivo Application of Hybrid WPT and Energy Harvesting Systems</label>
+
+            <input type="radio" name="tab" id="tab3" />
+            <label for="tab3">mmWave WPT Using Phased-Array Antenna Modules</label>
+
+            <input type="radio" name="tab" id="tab4" />
+            <label for="tab4">Foreign Object Detection for High-Power Cavity WPT</label>
 
             <div class="tab-content-wrapper">
               <div id="tab-content-1" class="tab-content">
                 <div class="research_inner">
                     <p class="setence">
-                      The MERIT Laboratory focuses on the development of Electrical Impedance Tomography (EIT) technology, 
-                      a non-invasive imaging modality that reconstructs the internal impedance distribution of a biological body or object. 
-                      Unlike traditional medical imaging systems that are often bulky or involve radiation exposure, EIT offers a radiation-free, cost-effective, 
-                      and highly portable solution for continuous monitoring. 
-                      Our primary research objective is to transcend the limitations of current benchtop EIT systems by achieving a wide frequency range, 
-                      high-speed measurement capabilities, and the precise analysis of complex impedance. This foundation allows us to capture subtle physiological changes 
-                      in real-time with high fidelity.
+                      Designing Wireless Power Transfer (WPT) coils for implantable medical devices requires balancing stringent physical constraints with optimal electrical performance. 
+                      Our laboratory has developed an advanced iterative co-optimization framework that systematically bridges geometrical parameter sweeping with system-level electrical performance evaluations.
                     </p>
-                    <img class="research_img" src="/static/img/reseach/research_EIT1.png">
+                    <img class="research_img" src="/static/img/reseach/research_WPT2.png">
                     <p class="setence">
-                      A core strength of our research lies in the transition from board-level prototypes to highly miniaturized, ASIC-based wearable systems. 
-                      By leveraging our expertise in integrated circuit design, specifically our custom-designed EIT ICs, 
-                      we are developing a future generation of wearable EIT devices that allow for unrestricted, continuous patient monitoring. 
-                      These systems integrate current drivers, multi-channel impedance readout circuits, and FPGA-based control logic into a compact form factor, 
-                      significantly reducing power consumption and physical volume while maintaining professional-grade diagnostic performance.
+                      The core of our methodology is an automated loop driven by Physics-Informed Neural Networks (PINNs). 
+                      The process begins with user-defined specifications, including maximum Rx outer diameter, resonance frequency, coil distance, and tissue properties.
+                      We perform comprehensive geometric sweeps across both Tx and Rx coils—varying parameters 
+                      such as outer diameter (<span style="display:inline-block; transform:skewX(-15deg);">Dₒᵤₜ</span>), 
+                      trace width (<span style="display:inline-block; transform:skewX(-15deg);">w</span>), spacing (<span style="display:inline-block; transform:skewX(-15deg);">s</span>), 
+                      and number of turns (<span style="display:inline-block; transform:skewX(-15deg);">N</span>).
+                      Traditional analytical models often fall short in complex biological environments. 
+                      To overcome this, our PINN-enhanced models—pre-trained on extensive simulation and experimental data—refine the calculation of 
+                      fundamental electrical parameters (<span style="display:inline-block; transform:skewX(-15deg);">L, R, C, k</span>) 
+                      and accurately predict tissue-induced parasitic effects (<span style="display:inline-block; transform:skewX(-15deg);">Cₜᵢₛₛᵤₑ</span> and <span style="display:inline-block; transform:skewX(-15deg);">Rₜᵢₛₛᵤₑ</span>).
                     </p>
                     <p class="setence">
-                      The practical applications of our EIT technology are diverse and address critical clinical needs. 
-                      In the field of respiratory care, we develop systems for real-time lung ventilation monitoring, providing visual data on air distribution during the breath cycle. 
-                      We also investigate EIT for breast cancer detection, utilizing the distinct impedance signatures of malignant tissues for early-stage screening. 
-                      Beyond clinical diagnostics, our research extends to human-machine interfaces through hand-gesture monitoring, 
-                      where EIT is used to recognize complex finger movements for intuitive control systems. By unifying advanced IC design with sophisticated image reconstruction algorithms, 
-                      we are pushing the boundaries of what is possible in non-invasive medical imaging.
+                      Through this iterative loop, the refined parameters are continuously fed into system-level performance calculators. 
+                      Depending on the specific clinical requirement, our algorithm actively assesses and diverges into specialized optimization paths, 
+                      ultimately generating customized coil designs optimized for either maximum Power Transfer Efficiency (PTE) or maximum Power Delivered to the Load (PDL).
                     </p>
+                </div>
+              </div>
+              <div id="tab-content-2" class="tab-content">
+                <div class="research_inner">
+                  <p class="setence">
+                    The clinical translation of electromedicine is frequently hindered by the surgical burden of replacing depleted batteries and the inherently large volume of conventional implantable devices. 
+                    Our research addresses this challenge by proposing a hybrid charging architecture that reduces the required battery volume by up to 80% while maintaining robust operational capability.
+                  </p>
+                  <img class="research_img" src="/static/img/reseach/research_WPT1.png">
+                  <p class="setence">
+                    To compensate for the reduced battery capacity, we integrate continuous internal Energy Harvesting (EH) with fast-charging WPT. 
+                    While in vivo EH technologies like Triboelectric Nanogenerators (TENG) and Magnetoelastic Generators (MEG) provide a continuous power source, 
+                    they are limited by low output power (requiring hours to days for charging). We resolve this limitation by seamlessly incorporating our optimized WPT system, 
+                    which is capable of delivering high power for rapid charging within minutes.
+                  </p>
+                  <p class="setence">
+                    The core of this application is our custom-designed Power Management Integrated Circuit (PMIC). 
+                    The system architecture features a smart selection circuit that efficiently manages multiple rectified inputs (TEEH, MEEH, and WPT), 
+                    routing stable power to the central controller and battery.
+                    To validate clinical feasibility, our fully fabricated charge systems—including the Tx/Rx coils and PMIC—are rigorously evaluated through in vivo charging tests utilizing murine models. 
+                    These tests confirm not only the rapid voltage charging curves of the supercapacitors and batteries but also ensure strict adherence to thermal safety limits during active power transfer.
+                  </p>
+              </div>
+              </div>
+              <div id="tab-content-3" class="tab-content">
+                <div class="research_inner">
+                  <p class="setence">
+                    Millimeter-wave (mmWave) wireless power transfer can deliver power over a distance through a narrow beam that is steered electronically toward the receiver.
+                    Our laboratory is developing a mmWave WPT system for the 24.25–27.5 GHz band, built around commercial Phased-Array Antenna Modules (PAAMs) that form and steer the beam.
+                  </p>
+                  <img class="research_img" src="/static/img/reseach/research_WPT3.png">
+                  <p class="setence">
+                    The system is split into an RFSoC-based software-defined radio and a dedicated beamformer board, connected through a control interface and eight transmit/receive (8T8R) RF ports.
+                    On the beamformer board, four PAAMs are arranged in a 2×2 array to enlarge the radiating aperture.
+                    An on-board PLL synthesizer (LMX2594) generates the local oscillator (LO), which is distributed to the four modules through splitters and baluns along length-matched paths, so that every module receives the LO with the same delay.
+                  </p>
+                  <p class="setence">
+                    The board is partitioned into the PAAM and RF signal circuit, DC-DC power modules that derive the 1.2, 1.5, 1.8 and 2.7 V rails from a 12 V supply, and a cooler for heat dissipation.
+                    The reference oscillator was selected through loop-bandwidth and phase-noise analysis of the PLL, and the layout was implemented on a multilayer HDI stack-up to route the dense module interconnects.
+                  </p>
+                </div>
+              </div>
+              <div id="tab-content-4" class="tab-content">
+                <div class="research_inner">
+                  <p class="setence">
+                    Cavity-based WPT delivers several kilowatts of RF power at 400 MHz (with extension to a 2.4 GHz cavity) inside a closed metal enclosure formed by facing transmitter and receiver cups.
+                    Because the field inside is extremely strong, no cameras or sensor circuits can be placed in the cavity, and the Foreign Object Detection (FOD) methods used for coil-based chargers, such as coil arrays and cameras, cannot be applied directly.
+                    Our laboratory is designing an FOD and charging-status monitoring system tailored to this structure, targeting both metallic objects (tools, coins) and lossy dielectrics (water, biological tissue).
+                  </p>
+                  <img class="research_img" src="/static/img/reseach/research_WPT4.png">
+                  <p class="setence">
+                    After comparing conventional FOD methods under cavity conditions, we adopted a heterogeneous scheme that combines three detectors with complementary weaknesses.
+                    A mmWave radar outside the cavity continuously watches the gap between the cups, where objects can enter.
+                    Before power transfer, the Q-factor is measured from the free ringing of the cavity after a short pulse; during transfer, the received power loss is tracked against a calibrated reference, with periodic Q re-checks.
+                    If the radar detects an object, Q falls below its threshold, or the power loss exceeds its threshold, the output is shut off.
+                    An equivalent-circuit feedback model, which treats the object as an added resistance and reactance, links these indicators and helps distinguish metallic from lossy objects, and object intrusion from changes in TX–RX spacing.
+                    Charging status is reported over a wireless link in a band that avoids the harmonics of the 400 MHz power signal.
+                  </p>
+                  <p class="setence">
+                    To verify the algorithms, we are building a finite-element (FEM) analysis environment on the open-source PALACE solver, with an MCP server so that an AI agent can set up, run and query simulations.
+                    In a pre-analysis on a scaled cavity model, a lossy object placed in the gap lowered the ringing Q by about 42% and absorbed most of the lost power, confirming that Q-based FOD is feasible.
+                  </p>
                 </div>
               </div>
             </div>
@@ -68,8 +136,8 @@
         <div class="research_more">
           <p class="label"><span data-lang="en">OTHER RESEARCH</span><span data-lang="ko">다른 연구 분야</span></p>
           <div class="links">
-            <a href="./research_1.html"><span><span data-lang="en">Biomedical IC and Systems</span><span data-lang="ko">바이오메디컬 IC 및 시스템</span></span><span>→</span></a>
-            <a href="./research_3.html"><span><span data-lang="en">Wireless Power Transfer System Design</span><span data-lang="ko">무선 전력 전송 시스템 설계</span></span><span>→</span></a>
+            <a href="./research_1.html"><span><span data-lang="en">Biomedical·Environmental Systems</span><span data-lang="ko">바이오메디컬·환경 시스템</span></span><span>→</span></a>
+            <a href="./research_3.html"><span><span data-lang="en">On-device AI Integrated Systems</span><span data-lang="ko">온디바이스 AI 통합 시스템</span></span><span>→</span></a>
           </div>
           <a class="back" href="./research.html"><span data-lang="en">← All research</span><span data-lang="ko">← 전체 연구 분야</span></a>
         </div>
@@ -87,7 +155,6 @@
         });
       });
     </script>
-
     <script>
         $(function () {
             $("header").load("header.html");

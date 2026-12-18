@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Biomedical IC and Systems | MERIT Lab</title>
+    <title>Biomedical·Environmental Systems | MERIT Lab</title>
     <!-- css -->
     <link rel="stylesheet" href="/static/css/reset.css" />
     <link rel="stylesheet" href="/static/css/style.css" />
@@ -27,10 +27,13 @@
   <body>
     <header></header>
    <section id="research">
-        <h2 class="sub_title"><span data-lang="en">Biomedical IC and Systems</span><span data-lang="ko">바이오메디컬 IC 및 시스템</span></h2>
+        <h2 class="sub_title"><span data-lang="en">Biomedical·Environmental Systems</span><span data-lang="ko">바이오메디컬·환경 시스템</span></h2>
         <div class="tabs">
             <input type="radio" name="tab" id="tab1" checked="checked" />
             <label for="tab1">Sleep-status Monitoring Earable System Based on Multi-modal IC</label>
+
+            <input type="radio" name="tab" id="tab2" />
+            <label for="tab2">Electrical Impedance Tomography (EIT)</label>
 
             <div class="tab-content-wrapper">
               <div id="tab-content-1" class="tab-content">
@@ -68,14 +71,43 @@
                     </p>
                 </div>
               </div>
+              <div id="tab-content-2" class="tab-content">
+                <div class="research_inner">
+                    <p class="setence">
+                      The MERIT Laboratory focuses on the development of Electrical Impedance Tomography (EIT) technology, 
+                      a non-invasive imaging modality that reconstructs the internal impedance distribution of a biological body or object. 
+                      Unlike traditional medical imaging systems that are often bulky or involve radiation exposure, EIT offers a radiation-free, cost-effective, 
+                      and highly portable solution for continuous monitoring. 
+                      Our primary research objective is to transcend the limitations of current benchtop EIT systems by achieving a wide frequency range, 
+                      high-speed measurement capabilities, and the precise analysis of complex impedance. This foundation allows us to capture subtle physiological changes 
+                      in real-time with high fidelity.
+                    </p>
+                    <img class="research_img" src="/static/img/reseach/research_EIT1.png">
+                    <p class="setence">
+                      A core strength of our research lies in the transition from board-level prototypes to highly miniaturized, ASIC-based wearable systems. 
+                      By leveraging our expertise in integrated circuit design, specifically our custom-designed EIT ICs, 
+                      we are developing a future generation of wearable EIT devices that allow for unrestricted, continuous patient monitoring. 
+                      These systems integrate current drivers, multi-channel impedance readout circuits, and FPGA-based control logic into a compact form factor, 
+                      significantly reducing power consumption and physical volume while maintaining professional-grade diagnostic performance.
+                    </p>
+                    <p class="setence">
+                      The practical applications of our EIT technology are diverse and address critical clinical needs. 
+                      In the field of respiratory care, we develop systems for real-time lung ventilation monitoring, providing visual data on air distribution during the breath cycle. 
+                      We also investigate EIT for breast cancer detection, utilizing the distinct impedance signatures of malignant tissues for early-stage screening. 
+                      Beyond clinical diagnostics, our research extends to human-machine interfaces through hand-gesture monitoring, 
+                      where EIT is used to recognize complex finger movements for intuitive control systems. By unifying advanced IC design with sophisticated image reconstruction algorithms, 
+                      we are pushing the boundaries of what is possible in non-invasive medical imaging.
+                    </p>
+                </div>
+              </div>
             </div>
           </div>
         <!-- 다른 연구 분야 / 연구 개요로 돌아가기 -->
         <div class="research_more">
           <p class="label"><span data-lang="en">OTHER RESEARCH</span><span data-lang="ko">다른 연구 분야</span></p>
           <div class="links">
-            <a href="./research_2.html"><span><span data-lang="en">Impedance Measurement</span><span data-lang="ko">임피던스 측정</span></span><span>→</span></a>
-            <a href="./research_3.html"><span><span data-lang="en">Wireless Power Transfer System Design</span><span data-lang="ko">무선 전력 전송 시스템 설계</span></span><span>→</span></a>
+            <a href="./research_2.html"><span><span data-lang="en">Wireless Systems</span><span data-lang="ko">무선 시스템</span></span><span>→</span></a>
+            <a href="./research_3.html"><span><span data-lang="en">On-device AI Integrated Systems</span><span data-lang="ko">온디바이스 AI 통합 시스템</span></span><span>→</span></a>
           </div>
           <a class="back" href="./research.html"><span data-lang="en">← All research</span><span data-lang="ko">← 전체 연구 분야</span></a>
         </div>

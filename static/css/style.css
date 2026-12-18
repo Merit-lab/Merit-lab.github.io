@@ -475,6 +475,17 @@ section {
     color: #6D7C8E;
     font-size: 13px;
 }
+/* 주소가 없는 Google Scholar / LinkedIn 버튼 숨김 */
+.tab-content .profile .profile-info .name-wrapper .link a[href=""]{
+    display: none;
+}
+.tab-content .profile .profile-info .name-wrapper .link:not(:has(a:not([href=""]))){
+    display: none;
+}
+/* 내용이 없는 Research Experiences / Current Affiliation 제목 숨김 */
+.tab-content .profile .profile-info .education:has(> ul:empty){
+    display: none;
+}
 
 .tab-content .profile .profile-info .introduction{
   font-size: 16px;
@@ -610,23 +621,27 @@ section {
   box-shadow: 0 16px 36px rgba(0, 98, 228, 0.12);
 }
 
-/* room on the inner edges for the circles */
+/* the upper panel spans the whole row; room on the edges the circles sit on */
 .research_hub .area_bio {
-  grid-column: 1;
+  grid-column: 1 / -1;
   grid-row: 1;
+  padding-bottom: 74px;
+}
+
+.research_hub .area_wl {
+  grid-column: 1;
+  grid-row: 2;
   padding-right: 74px;
 }
 
-.research_hub .area_eit {
+/* the AI panel has one figure for now: it keeps its own height (enough for the circle on its
+   edge) instead of stretching to the taller Wireless panel */
+.research_hub .area_ai {
   grid-column: 3;
-  grid-row: 1;
-  padding-left: 74px;
-}
-
-.research_hub .area_wpt {
-  grid-column: 1 / -1;
   grid-row: 2;
-  padding-top: 74px;
+  align-self: start;
+  min-height: 300px;
+  padding-left: 74px;
 }
 
 /* on wide screens the circles name the areas */
@@ -634,20 +649,22 @@ section {
   display: none;
 }
 
+/* figures come in rows. Each figure's width follows its own shape (--r = width / height),
+   so the pictures in a row share one height and the row fills the panel */
 .research_hub .tiles {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-/* the WPT figures differ in shape: wide ones get wide columns, all share one height */
-.research_hub .area_wpt .tiles {
-  grid-template-columns: 1.5fr 1.3fr 0.85fr 0.85fr;
+.research_hub .tile_row {
+  display: flex;
+  gap: 14px;
 }
 
-.research_hub .area_wpt figure img {
-  aspect-ratio: auto;
-  height: 170px;
+.research_hub .tile_row figure {
+  flex: var(--r) 1 0%;
+  min-width: 0;
 }
 
 .research_hub figure {
@@ -658,7 +675,7 @@ section {
 
 .research_hub figure img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: var(--r);
   object-fit: contain;
   background: #fff;
 }
@@ -677,26 +694,26 @@ section {
 
 .research_hub .hub {
   grid-column: 2;
-  grid-row: 1;
+  grid-row: 2;
   position: relative;
   z-index: 2;
 }
 
-/* spans the top row plus the gap, so its bottom edge is the top edge of the lower panel */
+/* spans the lower row plus the gap above it, so its top edge is the bottom edge of the upper panel */
 .research_hub .hub_layer {
   position: absolute;
-  top: 0;
+  top: calc(-1 * var(--hub-gap));
   right: 0;
-  bottom: calc(-1 * var(--hub-gap));
+  bottom: 0;
   left: 0;
 }
 
 /* circles keep fixed distances: the cluster is as wide as the middle column (150px), its top edge
-   is the line through the two upper circles and its bottom edge the top of the lower panel */
+   is the bottom of the upper panel and its bottom edge the line through the two lower circles */
 .research_hub .hub_cluster {
   position: absolute;
   left: 0;
-  bottom: 0;
+  top: 0;
   width: 100%;
   height: 235px;
 }
@@ -721,7 +738,7 @@ section {
 .mini_hub .hub_logo {
   position: absolute;
   left: 50%;
-  top: 105px;
+  top: 130px;
   width: 128px;
   height: 128px;
   padding: 12px;
@@ -769,17 +786,17 @@ section {
 }
 
 .research_hub .hub_bio {
-  left: 0;
-  top: 0;
-}
-
-.research_hub .hub_eit {
-  left: 100%;
-  top: 0;
-}
-
-.research_hub .hub_wpt {
   left: 50%;
+  top: 0;
+}
+
+.research_hub .hub_wl {
+  left: 0;
+  top: 100%;
+}
+
+.research_hub .hub_ai {
+  left: 100%;
   top: 100%;
 }
 
@@ -787,8 +804,8 @@ section {
 .research_hub .hub_circle:hover,
 .mini_hub .hub_circle:hover,
 .research_hub:has(.area_bio:hover) .hub_bio,
-.research_hub:has(.area_eit:hover) .hub_eit,
-.research_hub:has(.area_wpt:hover) .hub_wpt {
+.research_hub:has(.area_wl:hover) .hub_wl,
+.research_hub:has(.area_ai:hover) .hub_ai {
   background: var(--main-color-dark);
   color: #fff;
 }
@@ -835,22 +852,22 @@ section {
 
 .mini_hub .hub_logo {
   left: 180px;
-  top: 135px;
+  top: 195px;
 }
 
 .mini_hub .hub_bio {
-  left: 70px;
-  top: 70px;
-}
-
-.mini_hub .hub_eit {
-  left: 290px;
-  top: 70px;
-}
-
-.mini_hub .hub_wpt {
   left: 180px;
-  top: 265px;
+  top: 65px;
+}
+
+.mini_hub .hub_wl {
+  left: 70px;
+  top: 260px;
+}
+
+.mini_hub .hub_ai {
+  left: 290px;
+  top: 260px;
 }
 
 /* research detail pages: links to the other two areas and back to the overview */
@@ -1814,10 +1831,11 @@ section {
     display: none;
   }
   .research_hub .area_bio,
-  .research_hub .area_eit,
-  .research_hub .area_wpt{
+  .research_hub .area_wl,
+  .research_hub .area_ai{
     grid-column: auto;
     grid-row: auto;
+    min-height: 0;
     padding: 18px;
   }
   .research_hub .area_title{
@@ -1832,12 +1850,23 @@ section {
     content: " →";
     color: var(--main-color);
   }
-  .research_hub .area_wpt .tiles{
+  /* phones: figures in two columns, wide figures take a whole row */
+  .research_hub .tiles{
+    display: grid;
     grid-template-columns: 1fr 1fr;
+    gap: 14px 12px;
   }
-  .research_hub .area_wpt figure img{
-    height: auto;
+  .research_hub .tile_row{
+    display: contents;
+  }
+  .research_hub figure img{
     aspect-ratio: 4 / 3;
+  }
+  .research_hub figure.wide{
+    grid-column: 1 / -1;
+  }
+  .research_hub figure.wide img{
+    aspect-ratio: var(--r);
   }
   #research .research_more{
     margin: 0;
