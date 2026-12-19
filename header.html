@@ -60,16 +60,30 @@
       $(this).toggleClass("active");
     });
 
-    // mark the menu item of the page being viewed (detail pages count as their list page)
-    var page = location.pathname.split("/").pop() || "index.html";
-    if (page.indexOf("photo-detail") === 0) page = "photo.html";
-    if (page.indexOf("chip-detail") === 0) page = "chip_gallery.html";
-    if (page.indexOf("research_") === 0) page = "research.html";
-    $("nav a").each(function () {
-      var parts = ($(this).attr("href") || "").split("/").pop().split("#");
-      if (parts[0] !== page) return;
-      $(this).parents("nav > ul > li").addClass("current");
-      if ((parts[1] ? "#" + parts[1] : "") === location.hash) $(this).addClass("current");
+    // Members / Publications / News titles only open their dropdown. Without this, their href="#"
+    // clears the address #hash (e.g. member.html#tab3 -> member.html#), so the menu fell back to
+    // P.I., and the page jumped to the top.
+    $('nav li.sub-menu > a[href="#"]').on("click", function (e) {
+      e.preventDefault();
     });
+
+    // mark the menu item of the page being viewed (detail pages count as their list page).
+    // Re-run when the #hash changes, e.g. switching tabs on the Members page.
+    function markCurrentNav() {
+      var page = location.pathname.split("/").pop() || "index.html";
+      if (page.indexOf("photo-detail") === 0) page = "photo.html";
+      if (page.indexOf("chip-detail") === 0) page = "chip_gallery.html";
+      if (page.indexOf("research_") === 0) page = "research.html";
+      function parts(a) { return ($(a).attr("href") || "").split("/").pop().split("#"); }
+      var links = $("nav a").filter(function () { return parts(this)[0] === page; });
+      $("nav .current").removeClass("current");
+      links.parents("nav > ul > li").addClass("current");
+      // the link whose #hash matches the address; otherwise the one without a #hash
+      var exact = links.filter(function () { return parts(this)[1] && "#" + parts(this)[1] === location.hash; });
+      (exact.length ? exact : links.filter(function () { return !parts(this)[1]; })).addClass("current");
+    }
+    window.markCurrentNav = markCurrentNav;
+    markCurrentNav();
+    $(window).off("hashchange.nav").on("hashchange.nav", markCurrentNav);
   });
 </script>

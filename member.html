@@ -1634,6 +1634,15 @@
 
       // 해시가 변경될 때도 실행 (즉, 같은 페이지 내에서 탭 클릭 시 적용됨)
       window.addEventListener("hashchange", updateTabFromHash);
+
+      // 페이지 안의 탭을 누르면 주소의 #tab 값과 상단 메뉴 표시도 함께 바꿈 (P.I.는 #tab 없이)
+      document.querySelectorAll('input[name="tab"]').forEach(function (radio) {
+        radio.addEventListener("change", function () {
+          var hash = radio.id === "tab1" ? "" : "#" + radio.id;
+          history.replaceState(null, "", location.pathname + location.search + hash);
+          if (window.markCurrentNav) window.markCurrentNav();
+        });
+      });
     </script>
 
   </body>
