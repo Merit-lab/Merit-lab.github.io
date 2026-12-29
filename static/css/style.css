@@ -29,6 +29,52 @@ section {
   object-fit: cover;
 }
 
+/* 메인 동영상 (index.html): 어두운 띠 가운데에 화면 폭의 절반 크기로 보여 줌.
+   원본 영상 가장자리에 화면 녹화 때 생긴 흰 테두리가 있어서 2% 확대해 가장자리를 잘라 냄.
+   테두리 없는 영상으로 바꾸면 transform 줄은 지워도 됨 */
+#main_img.is-video {
+  height: auto;
+  padding: 32px 20px;
+  background: #0b1020;
+  line-height: 0;
+}
+.main_video_frame {
+  position: relative;
+  width: 50%;
+  min-width: 480px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #000;
+}
+.main_video_frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1920 / 1088;
+  transform: scale(1.02);
+}
+.main_video_sound {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.main_video_sound:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
 /* ---------- home ---------- */
 
 .home_section {
@@ -1910,6 +1956,17 @@ section {
     /* the lab name is printed on the left side of the hero image */
     object-position: left center;
   }
+  .main_video_frame{
+    width: 100%;
+    min-width: 0;
+    max-width: 640px;
+  }
+  .main_video_sound{
+    right: 10px;
+    bottom: 10px;
+    padding: 7px 12px;
+    font-size: 12px;
+  }
   /* home */
   .home_section{
     padding: 64px 20px;
@@ -2119,6 +2176,13 @@ section {
 }
 
 @media (max-width: 600px){
+  #main_img.is-video{
+    padding: 0;
+  }
+  .main_video_frame{
+    max-width: none;
+    border-radius: 0;
+  }
   #contact .tel_info .tel {
     display: flex;
     align-items: flex-start;
