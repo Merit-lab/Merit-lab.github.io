@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MERIT Lab</title>
     <!-- css -->
-    <link rel="stylesheet" href="/static/css/reset.css" />
-    <link rel="stylesheet" href="/static/css/style.css" />
-    <link rel="stylesheet" href="/static/css/header.css" />
+    <link rel="stylesheet" href="/static/css/reset.css?v=20261229" />
+    <link rel="stylesheet" href="/static/css/style.css?v=20261229" />
+    <link rel="stylesheet" href="/static/css/header.css?v=20261229" />
     <!-- EN / 한국어 (sets <html lang> before the page paints) -->
     <script src="/static/js/lang.js"></script>
     <!-- favicon -->
@@ -34,7 +34,8 @@
         -->
         <div class="main_video_frame">
           <video id="main_video" src="/static/video/main_video.mp4" poster="/static/video/main_video_poster.jpg"
-                 autoplay muted loop playsinline preload="auto"></video>
+                 autoplay muted loop playsinline preload="auto"
+                 style="display: block; width: 100%; height: auto;"></video>
           <button type="button" class="main_video_sound" aria-pressed="false">
             <i class="fa-solid fa-volume-xmark" aria-hidden="true"></i><span data-lang="en">Sound on</span><span data-lang="ko">소리 켜기</span>
           </button>
