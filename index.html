@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MERIT Lab</title>
     <!-- css -->
-    <link rel="stylesheet" href="/static/css/reset.css?v=20261230" />
-    <link rel="stylesheet" href="/static/css/style.css?v=20261230" />
-    <link rel="stylesheet" href="/static/css/header.css?v=20261230" />
+    <link rel="stylesheet" href="/static/css/reset.css?v=20261231" />
+    <link rel="stylesheet" href="/static/css/style.css?v=20261231" />
+    <link rel="stylesheet" href="/static/css/header.css?v=20261231" />
     <!-- EN / 한국어 (sets <html lang> before the page paints) -->
     <script src="/static/js/lang.js"></script>
     <!-- favicon -->
@@ -28,7 +28,11 @@
     <header></header>
     <main>
       <section id="main_img">
-        <img src="/static/img/merit_lab_main_img.jpg" />
+        <!-- 휴대폰(600px 이하)에서는 글자와 그림을 위아래로 쌓은 이미지를 보여 줌 -->
+        <picture>
+          <source media="(max-width: 600px)" srcset="/static/img/merit_lab_main_img_mobile.jpg" width="810" height="1020" />
+          <img src="/static/img/merit_lab_main_img.jpg" width="1904" height="544" alt="MERIT Lab - Empowering Innovation and You through Microelectronics" />
+        </picture>
       </section>
       <section id="about" class="home_section">
         <div class="section_head">

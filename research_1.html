@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Biomedical·Environmental Systems | MERIT Lab</title>
     <!-- css -->
-    <link rel="stylesheet" href="/static/css/reset.css?v=20261230" />
-    <link rel="stylesheet" href="/static/css/style.css?v=20261230" />
-    <link rel="stylesheet" href="/static/css/header.css?v=20261230" />
+    <link rel="stylesheet" href="/static/css/reset.css?v=20261231" />
+    <link rel="stylesheet" href="/static/css/style.css?v=20261231" />
+    <link rel="stylesheet" href="/static/css/header.css?v=20261231" />
     <!-- EN / 한국어 (sets <html lang> before the page paints) -->
     <script src="/static/js/lang.js"></script>
     <!-- favicon -->
@@ -34,6 +34,9 @@
 
             <input type="radio" name="tab" id="tab2" />
             <label for="tab2">Electrical Impedance Tomography (EIT)</label>
+
+            <input type="radio" name="tab" id="tab3" />
+            <label for="tab3">Temperature-Modulated BVOC Sensing System</label>
 
             <div class="tab-content-wrapper">
               <div id="tab-content-1" class="tab-content">
@@ -97,6 +100,34 @@
                       Beyond clinical diagnostics, our research extends to human-machine interfaces through hand-gesture monitoring, 
                       where EIT is used to recognize complex finger movements for intuitive control systems. By unifying advanced IC design with sophisticated image reconstruction algorithms, 
                       we are pushing the boundaries of what is possible in non-invasive medical imaging.
+                    </p>
+                </div>
+              </div>
+              <div id="tab-content-3" class="tab-content">
+                <div class="research_inner">
+                    <p class="setence">
+                      Biogenic volatile organic compounds (BVOCs) emitted by plants, such as monoterpenes, are early indicators of plant stress and key precursors of ozone and secondary aerosols.
+                      Conventional BVOC analysis relies on laboratory GC/MS and cannot provide continuous on-site monitoring.
+                      Our laboratory is developing a compact, low-power environmental sensing node that identifies BVOCs through dynamic temperature modulation of a metal-oxide (MOX) gas sensor.
+                    </p>
+                    <img class="research_img" src="/static/img/reseach/research_ENV1.png" alt="Environmental sensing node: prototype, heater-step gas fingerprint, data flow and sensors">
+                    <p class="setence">
+                      Stepping the heater temperature (100–320 °C) produces a gas-specific resistance pattern—a “fingerprint”—that is classified by a lightweight 1D-CNN.
+                      The node also measures TVOC, CO₂, temperature, humidity and particulate matter, and streams data over BLE to a real-time logger.
+                    </p>
+                    <p class="setence">
+                      The sensors are integrated on a custom carrier board (EnvNode) built around the Seeed XIAO nRF52840.
+                      The board provides USB-C charging of a 2000 mAh LiPo battery with load sharing, reverse-battery protection, a comparator-based undervoltage cutoff, a 3.3 V LDO for the MCU and sensors, and a 5 V boost converter for the particle sensor, enabling cable-free operation inside environmental chambers.
+                      The first PCB was fabricated in November 2026; the second revision enlarges the board to mount the particle sensor and battery on-board.
+                    </p>
+                    <img class="research_img" src="/static/img/reseach/research_ENV2.png" alt="Integrated sensor board: power architecture, schematic and PCB layout">
+                    <p class="setence">
+                      The node was validated in a chamber against reference instruments: a CO₂ meter (TSI 7525), a temperature/humidity logger (testo 176H1) and an optical particle counter.
+                      After calibration, the readings correlated with the references at r = 0.89–0.98, and the mean CO₂ offset dropped from +241 ppm to −9 ppm.
+                    </p>
+                    <img class="research_img" src="/static/img/reseach/research_ENV3.png" alt="Sensor validation: chamber setup, incense test, correlation with reference and BVOC test plan">
+                    <p class="setence">
+                      Next, controlled BVOC exposure tests with α-pinene and limonene—with ethanol/acetone interferents and humidity controls—will build the dataset for temperature-modulated BVOC classification, followed by a dedicated analog front-end IC and on-device (TinyML) inference.
                     </p>
                 </div>
               </div>
